@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <title>پنل مدیریت راحت‌گذر</title>
 <link rel="icon" href="../logo.png" />
@@ -13,6 +13,12 @@
   @font-face { font-family: "Peyda"; src: url("../Peyda-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
   :root { --bg: #0e0b1a; --panel: #17132a; --panel2: #1f1a38; --line: rgba(167,139,250,.18); --txt: #ece9f7; --mute: #a59fc4; --p: #8b5cf6; --v: #a78bfa; --ok: #34d399; --err: #f87171; --r: 16px; }
   * { box-sizing: border-box; }
+  html, body { overflow-x: hidden; max-width: 100%; touch-action: pan-x pan-y; overscroll-behavior-x: none; }
+  @supports (overflow: clip) { html, body { overflow-x: clip; } }
+  .plansro { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+  .plansro th, .plansro td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+  .plansro th { color: var(--mute); font-weight: 700; }
+  .plansro-wrap { overflow-x: auto; max-width: 100%; }
   html, body { margin: 0; background: radial-gradient(1200px 600px at 80% -10%, #2a1d5c 0, transparent 60%), var(--bg); color: var(--txt); font-family: "Peyda", "Vazirmatn", system-ui, sans-serif; font-size: 15px; line-height: 1.7; min-height: 100%; }
   a { color: var(--v); }
   button, input, textarea, select { font: inherit; color: inherit; }
@@ -172,12 +178,7 @@
     ]},
     { id: "pricing", t: "پلن‌ها", f: [
       { k: "pricing.eyebrow", l: "متن کوچک" }, { k: "pricing.title", l: "تیتر", help: HL }, { k: "pricing.lead", l: "توضیح زیر تیتر" },
-      { k: "pricing.plans", l: "پلن‌ها", type: "list", item: [
-        { k: "kicker", l: "برچسب بالا" }, { k: "name", l: "نام پلن" },
-        { k: "features", l: "ویژگی‌ها (هر خط یک مورد)", type: "lines" },
-        { k: "button", l: "متن دکمه" },
-        { k: "popular", l: "پلن ویژه (برجسته)", type: "check" }, { k: "badge", l: "متن نشان پلن ویژه" }
-      ], blank: { kicker: "اشتراک", name: "", features: ["ترافیک نامحدود"], button: "قیمت و خرید در ربات", popular: false, badge: "" } }
+      { k: "pricing.plans", l: "پلن‌ها", type: "liveplans" }
     ]},
     { id: "faq", t: "سوالات متداول", f: [
       { k: "faq.eyebrow", l: "متن کوچک" }, { k: "faq.title", l: "تیتر", help: HL },
@@ -384,12 +385,39 @@
     }
     return box;
   }
+  // ---------- live plans (read-only; synced from the Connectix seller panel into plans.json) ----------
+  function faDigits(s) { return String(s).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); }
+  function faMoney(n) { return faDigits(String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, "٬")); }
+  function livePlansInfo(def) {
+    var box = el("div", { "class": "item", style: "background:transparent" });
+    box.appendChild(el("h4", { style: "margin:0 0 4px", text: def.l }));
+    box.appendChild(el("div", { "class": "help", style: "margin-top:0", text: "پلن‌ها خودکار از پنل فروشنده خوانده می‌شوند. فقط پلن‌هایی که در پنل فروشنده «نمایش در ربات» دارند و بایگانی نشده‌اند در سایت نشان داده می‌شوند؛ برای تغییر پلن‌ها یا قیمت‌ها، همان‌جا در پنل فروشنده تغییر دهید (به‌روزرسانی هر چند دقیقه)." }));
+    var wrap = el("div", { "class": "plansro-wrap" }, [el("div", { "class": "muted", text: "در حال خواندن plans.json…" })]);
+    box.appendChild(wrap);
+    fetch("../plans.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+      var ps = (j && j.plans) || [];
+      if (!ps.length) { wrap.innerHTML = ""; wrap.appendChild(el("div", { "class": "muted", text: "هیچ پلن قابل نمایشی در plans.json نیست؛ سایت پلن‌های پیش‌فرض content.json را نشان می‌دهد." })); return; }
+      var t = el("table", { "class": "plansro" });
+      t.appendChild(el("tr", {}, ["پلن", "گروه", "ترافیک", "مدت (روز)", "قیمت (تومان)"].map(function (h) { return el("th", { text: h }); })));
+      ps.forEach(function (p) {
+        t.appendChild(el("tr", {}, [
+          el("td", { "class": "ltr", text: p.title || "" }), el("td", { text: p.group_fa || "" }),
+          el("td", { text: p.unlimited ? "نامحدود" : faDigits(p.traffic_gb) + " GB" }),
+          el("td", { text: faDigits(p.full_period_days || "") }),
+          el("td", { text: p.free || !(p.price_toman > 0) ? "رایگان" : faMoney(p.price_toman) })
+        ]));
+      });
+      wrap.innerHTML = ""; wrap.appendChild(t);
+    }).catch(function () { wrap.innerHTML = ""; wrap.appendChild(el("div", { "class": "muted", text: "plans.json خوانده نشد؛ سایت پلن‌های پیش‌فرض content.json را نشان می‌دهد." })); });
+    return box;
+  }
   function renderForm() {
     var g = SCHEMA.filter(function (x) { return x.id === S.tab; })[0];
     var box = $("#form"); box.innerHTML = "";
     box.appendChild(el("h3", { text: g.t }));
     g.f.forEach(function (def) {
-      if (def.type === "list" || def.type === "strings") box.appendChild(listField(def));
+      if (def.type === "liveplans") box.appendChild(livePlansInfo(def));
+      else if (def.type === "list" || def.type === "strings") box.appendChild(listField(def));
       else box.appendChild(field(def, function () { return get(S.content, def.k); }, function (v) { set(S.content, def.k, v); }));
     });
   }
@@ -428,6 +456,19 @@
   var saved = sessionStorage.getItem("rg_token");
   if (saved) login(saved, $("#repoIn").value);
 })();
+</script>
+<script>
+  (function () {
+    var no = function (e) { e.preventDefault(); };
+    ["gesturestart", "gesturechange", "gestureend"].forEach(function (t) { document.addEventListener(t, no, { passive: false }); });
+    document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+    var last = 0;
+    document.addEventListener("touchend", function (e) {
+      var now = Date.now();
+      if (now - last <= 300 && !(e.target.closest && e.target.closest("input, textarea, select, [contenteditable]"))) e.preventDefault();
+      last = now;
+    }, { passive: false });
+  })();
 </script>
 </body>
 </html>

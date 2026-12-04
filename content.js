@@ -22,6 +22,54 @@
     if (box) fn(box);
   }
 
+  /* live plans (plans.json, written from the Connectix seller API by a GitHub Action) */
+  var LIVE = null;
+  function fa(n) { return String(n).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }).replace(/\./g, "٫"); }
+  function faNum(n) { n = Math.round(Number(n) || 0); return fa(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",")).replace(/,/g, "٬"); }
+  function traffic(p) {
+    if (p.unlimited) return "نامحدود";
+    var g = Number(p.traffic_gb) || 0;
+    return g < 1 ? fa(Math.round(g * 1000)) + " مگابایت" : fa(+g.toFixed(2)) + " گیگابایت";
+  }
+  function trafficShort(p) {
+    if (p.unlimited) return "نامحدود";
+    var g = Number(p.traffic_gb) || 0;
+    return g < 1 ? fa(Math.round(g * 1000)) + " مگ" : fa(+g.toFixed(2)) + " گیگ";
+  }
+  function period(p) {
+    var n = Number(p.period) || 0, u = String(p.period_unit || "").toLowerCase();
+    var base = u.indexOf("month") === 0 ? fa(n) + " ماه" : u.indexOf("year") === 0 ? fa(n) + " سال" : fa(n) + " روز";
+    return base + (Number(p.gift_days) > 0 ? " + " + fa(p.gift_days) + " روز هدیه" : "");
+  }
+  function periodShort(p) {
+    var n = Number(p.period) || 0, u = String(p.period_unit || "").toLowerCase();
+    return u.indexOf("month") === 0 ? fa(n) + " ماهه" : u.indexOf("year") === 0 ? fa(n) + " ساله" : fa(n) + " روزه";
+  }
+  function livePlans(c) {
+    if (!LIVE || !Array.isArray(LIVE.plans) || !LIVE.plans.length) return null;
+    var btn = get(c, "buttons.buyShort") || "خرید اشتراک";
+    return LIVE.plans.map(function (p) {
+      var free = p.free || !(Number(p.price_toman) > 0);
+      var f = ["ترافیک: " + traffic(p), "مدت: " + period(p)];
+      if (Number(p.full_period_days) > 0 && Number(p.gift_days) > 0) f[1] += " (" + fa(p.full_period_days) + " روز)";
+      if (Number(p.devices) > 0) f.push(fa(p.devices) + " کاربره");
+      return {
+        kicker: (p.group_fa ? p.group_fa + " – " : "") + periodShort(p),
+        name: p.name_fa || (free ? "تست رایگان" : trafficShort(p)),
+        price: free ? "رایگان" : faNum(p.price_toman) + " تومان",
+        features: f,
+        button: free ? "دریافت رایگان در ربات" : btn,
+        popular: false, badge: ""
+      };
+    });
+  }
+  function loadPlans() {
+    return fetch("plans.json?v=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { if (j && Array.isArray(j.plans) && j.plans.length) LIVE = j; })
+      .catch(function (err) { console.warn("plans.json not loaded, using content.json plans", err); });
+  }
+
   function apply(c, imgOverride) {
     var img = function (p) { return (imgOverride && imgOverride[p]) || p; };
     $$("[data-k]").forEach(function (el) { var v = get(c, el.getAttribute("data-k")); if (isStr(v) && String(v) !== "") el.textContent = v; });
@@ -64,7 +112,7 @@
       });
     });
 
-    var plans = get(c, "pricing.plans");
+    var plans = livePlans(c) || get(c, "pricing.plans");
     if (Array.isArray(plans) && plans.length) list("pricing.plans", function (box) {
       var check = svgOf('[data-list="pricing.plans"] li svg');
       var bsvg = svgOf('[data-list="pricing.plans"] .x-btn svg');
@@ -73,7 +121,8 @@
         var pop = !!p.popular;
         return '<article class="x-plan' + (pop ? " x-plan--pop" : "") + ' x-rv" style="--d: ' + i + '">' +
           (pop && p.badge ? '<span class="x-plan__badge">' + esc(p.badge) + "</span>" : "") +
-          '<p class="x-plan__kicker">' + esc(p.kicker || "") + "</p><h3>" + esc(p.name || "") + "</h3><ul>" +
+          '<p class="x-plan__kicker">' + esc(p.kicker || "") + "</p><h3>" + esc(p.name || "") + "</h3>" +
+          (p.price ? '<p class="x-plan__price">' + esc(p.price) + "</p>" : "") + "<ul>" +
           (p.features || []).map(function (f) { return "<li>" + check + esc(f) + "</li>"; }).join("") +
           '</ul><a class="x-btn ' + (pop ? "x-btn--p" : "x-btn--g") + '" href="' + tg + '" target="_blank" rel="noopener">' + bsvg + esc(p.button || "") + "</a></article>";
       }).join("");
@@ -115,14 +164,16 @@
       try { apply(e.data.content, e.data.images); } catch (err) { console.error(err); }
       start();
     });
-    window.parent.postMessage({ type: "rg-ready" }, location.origin);
+    loadPlans().then(function () { window.parent.postMessage({ type: "rg-ready" }, location.origin); });
     setTimeout(start, 4000);
     return;
   }
   var timer = setTimeout(start, 3000);
+  var pl = loadPlans();
   fetch("content.json?v=" + Date.now(), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (c) { return pl.then(function () { return c; }); })
     .then(function (c) { try { apply(c); } catch (err) { console.error(err); } })
-    .catch(function (err) { console.warn("content.json not loaded", err); })
+    .catch(function (err) { console.warn("content.json not loaded", err); return pl.then(function () { if (LIVE) try { apply({}); } catch (e) { console.error(e); } }); })
     .then(function () { clearTimeout(timer); start(); });
 })();
