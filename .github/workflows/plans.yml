@@ -1,0 +1,37 @@
+name: Sync plans from Connectix
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plans-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch plans
+        env:
+          CONNECTIX_TOKEN: ${{ secrets.CONNECTIX_TOKEN }}
+        run: |
+          if [ -z "$CONNECTIX_TOKEN" ]; then echo "::error::Repo secret CONNECTIX_TOKEN is not set"; exit 1; fi
+          python scripts/fetch-plans.py plans.json
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- plans.json; then echo "plans.json unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plans.json
+          git commit -m "Update plans.json from Connectix seller API"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
