@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#131417" />
+    <title data-k="meta.title">راحت‌گذر | VPN سریع و امن</title>
+    <link rel="icon" type="image/png" href="logo.png" data-img-href="images.logo" />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <script>document.documentElement.classList.add("x-js");</script>
+    <style>
+      @font-face { font-family: "Peyda"; src: url("Peyda-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Peyda"; src: url("Peyda-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Peyda"; src: url("Peyda-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Peyda"; src: url("Peyda-Black.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+      :root {
+        --sans: "Peyda", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+        --mono: "Peyda", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+        --weight-medium: 700; --weight-bold: 700;
+        --x-bg: #131417; --x-bg2: #1c1d21; --x-bg3: #2b2d31;
+        --x-line: rgba(160, 163, 172, 0.2); --x-line2: rgba(160, 163, 172, 0.38);
+        --x-text: #e6e6ec; --x-mute: #b9bcc6;
+        --x-p: #8b5cf6; --x-v: #a78bfa; --x-l: #c4b5fd; --x-d: #6d28d9;
+        --x-tg: #2aabee; --x-tg2: #1d8fd6;
+        --x-glass: rgba(43, 45, 49, 0.5);
+        --x-font: "Peyda", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+        --x-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --x-sat: env(safe-area-inset-top, 0px); --x-sab: env(safe-area-inset-bottom, 0px);
+      }
+      html { scroll-behavior: smooth; }
+      body { background: var(--x-bg); color: var(--x-text); font-family: var(--x-font); overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+      body.x-lock { overflow: hidden; }
+      .x-root { font-family: var(--x-font); color: var(--x-text); width: 100vw; margin-inline: calc(50% - 50vw); margin-top: -12px; overflow-x: clip; font-size: 16px; line-height: 1.9; }
+      .x-root * { box-sizing: border-box; }
+      .x-root h1, .x-root h2, .x-root h3 { font-family: var(--x-font); letter-spacing: -0.01em; }
+      .x-root a { text-decoration: none; color: inherit; }
+      .x-wrap { width: min(1180px, 100%); margin-inline: auto; padding-inline: max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-left)); }
+      .x-sec { position: relative; padding-block: clamp(80px, 13vw, 150px); }
+      .x-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--x-l); padding: 6px 16px; border: 1px solid rgba(139, 92, 246, 0.4); border-radius: 999px; background: rgba(76, 52, 140, 0.25); line-height: 1.6; }
+      .x-eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--x-v); box-shadow: 0 0 10px var(--x-p); }
+      .x-h2 { font-size: clamp(30px, 7.4vw, 56px); font-weight: 900; line-height: 1.35; margin-top: 16px; }
+      .x-lead { color: var(--x-mute); font-size: clamp(16px, 1.6vw, 19px); margin-top: 12px; }
+      .x-grad { color: var(--x-v); text-shadow: 0 0 28px rgba(139, 92, 246, 0.55); }
+      .x-center { text-align: center; }
+      .x-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+      /* section divider */
+      .x-div { position: relative; height: 1px; width: min(880px, 84%); margin-inline: auto; background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.7), transparent); }
+      .x-div::after { content: ""; position: absolute; left: 50%; top: -40px; width: min(520px, 80vw); height: 80px; transform: translateX(-50%); background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.22), transparent 70%); pointer-events: none; }
+
+      /* logo */
+      .x-logo-img { display: block; mix-blend-mode: screen; object-fit: contain; -webkit-mask: radial-gradient(closest-side, #000 84%, transparent 99%); mask: radial-gradient(closest-side, #000 84%, transparent 99%); }
+
+      /* intro */
+      .x-intro { display: none; }
+      .x-js .x-intro { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: var(--x-bg); pointer-events: none; animation: x-introOut 0.55s var(--x-ease) 0.85s forwards; }
+      .x-intro__glow { position: absolute; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(139, 92, 246, 0.55), transparent 65%); animation: x-introGlow 0.9s ease-out both; }
+      .x-intro img { position: relative; width: 130px; height: 135px; animation: x-introLogo 0.8s var(--x-ease) both; }
+      @keyframes x-introLogo { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
+      @keyframes x-introGlow { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1.1); } }
+      @keyframes x-introOut { to { opacity: 0; visibility: hidden; } }
+
+      /* overlays */
+      .x-progress { position: fixed; top: 0; right: 0; left: 0; height: 3px; z-index: 100; transform-origin: right; transform: scaleX(0); background: linear-gradient(270deg, var(--x-d), var(--x-p), var(--x-l)); box-shadow: 0 0 12px var(--x-p); }
+      .x-cursor { position: fixed; top: 0; left: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; pointer-events: none; z-index: 1; background: radial-gradient(circle, rgba(139, 92, 246, 0.14), rgba(139, 92, 246, 0.04) 40%, transparent 68%); opacity: 0; transition: opacity 0.4s; will-change: transform; }
+      .x-cursor.is-on { opacity: 1; }
+
+      /* nav */
+      .x-nav { position: fixed; top: 0; right: 0; left: 0; z-index: 90; padding: calc(10px + var(--x-sat)) 12px 0; transition: padding 0.4s var(--x-ease); }
+      .x-nav__bar { width: min(1180px, 100%); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px 6px 8px; padding-inline-start: 12px; border-radius: 999px; border: 1px solid transparent; transition: background 0.4s, border-color 0.4s, box-shadow 0.4s; }
+      .x-nav.is-scrolled .x-nav__bar, .x-nav.is-open .x-nav__bar { background: rgba(28, 29, 33, 0.72); border-color: var(--x-line); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35); }
+      .x-brand { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 900; font-size: 20px; color: var(--x-text); }
+      .x-brand .x-logo-img { width: 44px; height: 44px; }
+      .x-nav__links { display: none; gap: 4px; }
+      .x-nav__links a { color: var(--x-mute); font-size: 16px; font-weight: 700; padding: 10px 16px; min-height: 48px; display: inline-flex; align-items: center; border-radius: 999px; transition: color 0.25s, background 0.25s; }
+      .x-nav__links a:hover { color: var(--x-text); background: rgba(255, 255, 255, 0.06); }
+      .x-nav__cta { display: none !important; }
+      .x-burger { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--x-line2); background: rgba(43, 45, 49, 0.6); display: grid; place-items: center; cursor: pointer; color: var(--x-text); padding: 0; }
+      .x-burger span { position: relative; display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; transition: background 0.3s; }
+      .x-burger span::before, .x-burger span::after { content: ""; position: absolute; left: 0; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.4s var(--x-ease); }
+      .x-burger span::before { transform: translateY(-6px); }
+      .x-burger span::after { transform: translateY(6px); }
+      .x-nav.is-open .x-burger span { background: transparent; }
+      .x-nav.is-open .x-burger span::before { transform: rotate(45deg); }
+      .x-nav.is-open .x-burger span::after { transform: rotate(-45deg); }
+      @media (min-width: 900px) {
+        .x-nav { padding-inline: 24px; padding-top: calc(16px + var(--x-sat)); }
+        .x-nav.is-scrolled { padding-top: calc(10px + var(--x-sat)); }
+        .x-nav__links { display: flex; }
+        .x-nav__cta { display: inline-flex !important; }
+        .x-burger, .x-menu { display: none !important; }
+      }
+
+      /* mobile menu */
+      .x-menu { position: fixed; inset: 0; z-index: 85; display: flex; flex-direction: column; padding: calc(100px + var(--x-sat)) 24px calc(32px + var(--x-sab)); background: rgba(19, 20, 23, 0.82); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); opacity: 0; visibility: hidden; transition: opacity 0.4s var(--x-ease), visibility 0s linear 0.4s; overflow-y: auto; }
+      .x-menu::before { content: ""; position: absolute; inset: auto -20% -20% -20%; height: 60%; background: radial-gradient(ellipse at 50% 100%, rgba(139, 92, 246, 0.35), transparent 65%); pointer-events: none; }
+      .x-menu.is-open { opacity: 1; visibility: visible; transition: opacity 0.4s var(--x-ease); }
+      .x-menu nav { display: grid; gap: 4px; }
+      .x-menu nav a { display: flex; align-items: center; justify-content: space-between; min-height: 64px; font-size: 28px; font-weight: 900; color: var(--x-text); border-bottom: 1px solid var(--x-line); opacity: 0; transform: translateY(16px); transition: opacity 0.5s var(--x-ease), transform 0.5s var(--x-ease); transition-delay: calc(var(--i, 0) * 50ms + 60ms); }
+      .x-menu nav a::after { content: "←"; color: var(--x-v); font-size: 22px; }
+      .x-menu.is-open nav a { opacity: 1; transform: none; }
+      .x-menu__foot { position: relative; margin-top: auto; padding-top: 32px; display: grid; gap: 10px; justify-items: center; }
+      .x-menu__foot .x-btn { width: 100%; }
+
+      /* buttons */
+      .x-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 999px; font-family: var(--x-font); font-weight: 700; font-size: 16px; line-height: 1.4; color: #fff !important; cursor: pointer; border: 1px solid transparent; transition: box-shadow 0.3s, background 0.3s, transform 0.35s var(--x-ease); isolation: isolate; white-space: nowrap; }
+      .x-btn svg { width: 20px; height: 20px; flex: none; }
+      .x-btn--p { background: linear-gradient(135deg, var(--x-v), var(--x-p) 45%, var(--x-d)); box-shadow: 0 8px 30px rgba(139, 92, 246, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+      .x-btn--p:hover { box-shadow: 0 10px 44px rgba(139, 92, 246, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+      .x-btn--tg { background: linear-gradient(135deg, #3cbcf7, var(--x-tg) 40%, var(--x-tg2)); box-shadow: 0 8px 30px rgba(42, 171, 238, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+      .x-btn--tg:hover { box-shadow: 0 10px 44px rgba(42, 171, 238, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+      .x-btn--g { background: rgba(43, 45, 49, 0.75); border-color: var(--x-line2); color: var(--x-text) !important; }
+      .x-btn--g:hover { background: #34363c; }
+      .x-btn--sm { min-height: 48px; padding: 0 20px; font-size: 15px; }
+      .x-btn--lg { min-height: 60px; padding: 0 34px; font-size: 18px; }
+      .x-btn--glow::before, .x-btn--glow::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; background: conic-gradient(from var(--x-a), var(--x-tg), var(--x-v), #fff, var(--x-p), var(--x-tg)); z-index: -1; animation: x-rot 3.2s linear infinite; }
+      .x-btn--glow::after { inset: -4px; filter: blur(16px); opacity: 0.75; z-index: -2; }
+      .x-btn--glow { background: linear-gradient(135deg, #2fb4f3, var(--x-tg2)); background-clip: padding-box; }
+      .x-btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .x-handle { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding-inline: 8px; color: var(--x-mute); font-size: 16px; direction: ltr; font-weight: 700; letter-spacing: 0.02em; transition: color 0.25s; }
+      .x-handle:hover { color: var(--x-tg); }
+      .x-handle svg { width: 18px; height: 18px; color: var(--x-tg); }
+      @property --x-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+      @keyframes x-rot { to { --x-a: 360deg; } }
+
+      /* reveal */
+      .x-js .x-rv { opacity: 0; transform: translateY(26px); filter: blur(8px); transition: opacity 0.9s var(--x-ease), transform 0.9s var(--x-ease), filter 0.9s var(--x-ease); transition-delay: calc(var(--d, 0) * 90ms); }
+      .x-js .x-rv.is-in { opacity: 1; transform: none; filter: none; }
+
+      /* hero */
+      .x-hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding-block: calc(84px + var(--x-sat)) 48px; isolation: isolate; }
+      .x-hero__bg { position: absolute; inset: -6% 0; z-index: -3; will-change: transform; overflow: hidden; background: radial-gradient(ellipse 120% 90% at 50% 38%, #1a0f3a 0%, #2a1659 48%, #120a2a 100%); }
+      .x-hero::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(ellipse 62% 42% at 50% 56%, rgba(18, 10, 42, 0.6), rgba(18, 10, 42, 0) 72%), linear-gradient(180deg, rgba(18, 10, 42, 0.35) 0%, rgba(18, 10, 42, 0) 16%, rgba(18, 10, 42, 0) 80%, var(--x-bg) 100%); }
+      @media (min-width: 900px) { .x-hero::after { background: radial-gradient(ellipse 40% 46% at 70% 52%, rgba(18, 10, 42, 0.6), rgba(18, 10, 42, 0) 72%), linear-gradient(180deg, rgba(18, 10, 42, 0.35) 0%, rgba(18, 10, 42, 0) 16%, rgba(18, 10, 42, 0) 80%, var(--x-bg) 100%); } }
+      .x-hero__space { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: 1; visibility: visible; display: block; }
+      .x-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: block; }
+      .x-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+      .x-neb { position: absolute; border-radius: 50%; filter: blur(38px); opacity: 0.5; pointer-events: none; animation: x-neb 26s ease-in-out infinite alternate; }
+      .x-neb--1 { width: 120%; height: 22%; left: -30%; top: 22%; transform: rotate(-14deg); background: linear-gradient(90deg, transparent, rgba(185, 166, 255, 0.4), rgba(217, 166, 200, 0.32), transparent); }
+      .x-neb--2 { width: 110%; height: 18%; right: -35%; top: 58%; transform: rotate(12deg); background: linear-gradient(90deg, transparent, rgba(143, 168, 255, 0.34), rgba(168, 228, 240, 0.22), transparent); animation-duration: 32s; animation-direction: alternate-reverse; }
+      .x-neb--3 { width: 70%; height: 30%; left: 20%; top: -6%; background: radial-gradient(closest-side, rgba(91, 95, 199, 0.45), transparent); animation-duration: 22s; }
+      @keyframes x-neb { to { translate: 6% 3%; scale: 1.08; } }
+      .x-pl { position: absolute; display: block; opacity: 1; visibility: visible; will-change: transform; }
+      .x-pl__f { position: relative; animation: x-float var(--fl, 9s) ease-in-out infinite alternate; animation-delay: var(--fd, 0s); }
+      .x-pl__f::before { content: ""; position: absolute; inset: -22%; border-radius: 50%; background: radial-gradient(closest-side, var(--g), transparent); pointer-events: none; }
+      .x-pl svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+      .x-pl__s { animation: x-spin var(--sp, 24s) linear infinite; animation-direction: var(--dir, normal); }
+      @keyframes x-spin { to { transform: translateX(-160px); } }
+      @keyframes x-float { from { transform: translateY(-10px) rotate(-3deg); } to { transform: translateY(12px) rotate(3deg); } }
+      .x-pl--a { width: 28vw; left: -11vw; top: 11%; }
+      .x-pl--b { width: 42vw; right: -17vw; top: 17%; }
+      .x-pl--c { width: 10vw; right: 7vw; top: 10%; }
+      .x-pl--d { width: 22vw; left: -8vw; bottom: 11%; }
+      .x-pl--e { width: 28vw; right: -12vw; bottom: 3%; }
+      .x-pl--f { width: 8vw; left: 12vw; bottom: 3%; }
+      @media (min-width: 900px) {
+        .x-pl--a { width: clamp(150px, 13vw, 260px); left: 2%; top: 11%; }
+        .x-pl--b { width: clamp(230px, 18vw, 340px); left: -1%; bottom: 5%; }
+        .x-pl--c { width: clamp(80px, 6.5vw, 130px); right: 3%; top: 12%; }
+        .x-pl--d { width: clamp(90px, 7vw, 140px); left: 36%; bottom: 2%; }
+        .x-pl--e { width: clamp(150px, 12vw, 240px); right: 1.5%; bottom: 6%; }
+        .x-pl--f { width: clamp(44px, 3.4vw, 64px); left: 34%; top: 14%; }
+      }
+      .x-hero.x-paused .x-pl__f, .x-hero.x-paused .x-pl__s, .x-hero.x-paused .x-neb { animation-play-state: paused; }
+      .x-hero__grid { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+      .x-hero__mark { position: relative; width: clamp(120px, 34vw, 400px); aspect-ratio: 600 / 623; flex: none; }
+      .x-hero__mark::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, rgba(139, 92, 246, 0.5), rgba(109, 40, 217, 0.15) 45%, transparent 70%); animation: x-pulseGlow 4s ease-in-out infinite; }
+      .x-hero__mark .x-logo-img { position: relative; width: 100%; height: 100%; animation: x-bob 6s ease-in-out infinite, x-bright 4s ease-in-out infinite; }
+      @keyframes x-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(-2deg); } }
+      @keyframes x-bright { 50% { filter: brightness(1.3) saturate(1.15); } }
+      @keyframes x-pulseGlow { 0%, 100% { opacity: 0.7; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.12); } }
+      .x-hero__par { display: flex; justify-content: center; will-change: transform; }
+      .x-hero__copy { will-change: transform, opacity; max-width: 640px; }
+      .x-hero h1 { font-size: clamp(2rem, 8vw, 4.5rem); font-weight: 900; line-height: 1.4; margin-top: 14px; }
+      .x-hl { color: var(--x-v); text-shadow: 0 0 26px rgba(139, 92, 246, 0.6); font-weight: 900; }
+      .x-w { display: inline-block; opacity: 0; transform: translateY(0.5em) rotate(2deg); filter: blur(10px); animation: x-word 1s var(--x-ease) forwards; animation-delay: calc(1.05s + var(--i) * 0.1s); }
+      @keyframes x-word { to { opacity: 1; transform: none; filter: none; } }
+      .x-hero__sub { color: var(--x-text); font-size: clamp(16px, 1.9vw, 20px); margin: 14px auto 26px; max-width: 34ch; }
+      .x-fade-up { opacity: 0; animation: x-word 1s var(--x-ease) forwards; animation-delay: var(--t, 1.6s); transform: translateY(18px); filter: blur(6px); }
+      .x-hero .x-btns { justify-content: center; flex-direction: column; gap: 4px; }
+      .x-hero .x-btns .x-btn { width: min(100%, 340px); }
+      .x-scroll { position: absolute; bottom: calc(14px + var(--x-sab)); left: 50%; width: 24px; height: 38px; margin-left: -12px; border-radius: 14px; border: 1.5px solid var(--x-line2); }
+      .x-scroll::after { content: ""; position: absolute; top: 7px; left: 50%; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--x-v); animation: x-wheel 1.8s ease-in-out infinite; }
+      @keyframes x-wheel { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+      @media (max-height: 700px) and (max-width: 899px) { .x-hero__mark { width: 96px; } .x-scroll { display: none; } }
+      @media (min-width: 900px) {
+        .x-hero__grid { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 40px; align-items: center; text-align: right; }
+        .x-hero__copy { max-width: none; }
+        .x-hero__sub { margin-inline: 0; }
+        .x-hero .x-btns { justify-content: flex-start; flex-direction: row; gap: 12px; }
+        .x-hero .x-btns .x-btn { width: auto; }
+        .x-hero__par { order: 2; }
+      }
+
+      /* stats */
+      .x-stats { position: relative; padding-block: 16px 72px; }
+      .x-stats__row { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--x-line); border-radius: 28px; background: linear-gradient(180deg, rgba(43, 45, 49, 0.5), rgba(28, 29, 33, 0.35)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); overflow: hidden; }
+      .x-stat { padding: 26px 12px; text-align: center; }
+      .x-stat:nth-child(odd) { border-inline-end: 1px solid var(--x-line); }
+      .x-stat:nth-child(-n + 2) { border-bottom: 1px solid var(--x-line); }
+      .x-stat__fig { display: block; font-size: clamp(32px, 8vw, 48px); font-weight: 900; line-height: 1.3; }
+      .x-stat__label { display: block; color: var(--x-mute); font-size: 16px; margin-top: 2px; }
+      @media (min-width: 760px) { .x-stats__row { grid-template-columns: repeat(4, 1fr); } .x-stat { border: 0 !important; border-inline-start: 1px solid var(--x-line) !important; } .x-stat:first-child { border-inline-start: 0 !important; } }
+
+      /* story (pinned with sticky) */
+      .x-story { position: relative; height: 300vh; }
+      .x-story__pin { position: -webkit-sticky; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; isolation: isolate; }
+      .x-story__img { position: absolute; inset: 0; z-index: -2; will-change: transform; background: radial-gradient(ellipse 110% 80% at 50% 50%, #2a1659 0%, #1a0f3a 55%, #120a2a 100%); }
+      .x-ill { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
+      .x-ill--tall { display: none; }
+      @media (max-aspect-ratio: 1/1) { .x-ill--wide { display: none; } .x-ill--tall { display: block; } }
+      .x-ill .x-bob { animation: x-ibob 5s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+      .x-ill .x-flow { fill: none; stroke: url(#x-ig-line); stroke-linecap: round; stroke-dasharray: 2 14; animation: x-flow 1.4s linear infinite; }
+      .x-ill .x-tw { transform-box: fill-box; transform-origin: center; animation: x-tw 2.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+      .x-ill .x-flame { transform-box: fill-box; transform-origin: 50% 0; animation: x-flick 0.22s ease-in-out infinite alternate; }
+      .x-ill .x-halo { transform-box: fill-box; transform-origin: center; animation: x-halo 3.2s ease-in-out infinite; }
+      @keyframes x-ibob { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
+      @keyframes x-flow { to { stroke-dashoffset: -32; } }
+      @keyframes x-tw { 50% { opacity: 0.25; transform: scale(0.55); } }
+      @keyframes x-flick { to { transform: scaleY(0.62); opacity: 0.8; } }
+      @keyframes x-halo { 50% { opacity: 0.45; transform: scale(1.12); } }
+      .x-story__pin::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--x-bg) 0%, rgba(19, 20, 23, 0.2) 7%, rgba(19, 20, 23, 0.42) 45%, rgba(19, 20, 23, 0.2) 93%, var(--x-bg) 100%); }
+      .x-story__head { text-align: center; padding-top: 48px; }
+      .x-story__head .x-h2 { font-size: clamp(28px, 6.4vw, 48px); margin-top: 12px; }
+      .x-path { width: 100%; height: auto; margin-block: clamp(6px, 3vh, 36px); overflow: visible; }
+      .x-path__base { fill: none; stroke: rgba(230, 230, 236, 0.2); stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; }
+      .x-path__fill { fill: none; stroke: url(#pg); stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.9)); }
+      .x-node circle { fill: var(--x-bg2); stroke: var(--x-line2); stroke-width: 2; transition: fill 0.5s, stroke 0.5s; }
+      .x-node.is-on circle { fill: var(--x-p); stroke: var(--x-v); }
+      .x-node text { fill: var(--x-mute); font-family: var(--x-font); font-size: 24px; font-weight: 700; text-anchor: middle; transition: fill 0.5s; }
+      .x-node.is-on text { fill: var(--x-text); }
+      .x-packet { fill: #fff; filter: drop-shadow(0 0 10px var(--x-v)) drop-shadow(0 0 4px #fff); }
+      .x-stages { position: relative; min-height: 150px; max-width: 560px; margin-inline: auto; }
+      .x-stage { position: absolute; inset: 0; text-align: center; padding: 22px 24px; border-radius: 28px; background: rgba(28, 29, 33, 0.72); border: 1px solid var(--x-line); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); opacity: 0; transform: translateY(18px) scale(0.98); transition: opacity 0.6s var(--x-ease), transform 0.6s var(--x-ease); }
+      .x-stage.is-on { opacity: 1; transform: none; }
+      .x-stage__n { font-size: 14px; color: var(--x-l); font-weight: 700; }
+      .x-stage h3 { font-size: clamp(24px, 5.6vw, 34px); font-weight: 900; line-height: 1.4; }
+      .x-stage p:last-child { color: var(--x-text); font-size: 17px; margin-top: 2px; }
+      @media (max-width: 640px) { .x-node text { display: none; } }
+      @media (max-width: 899px) {
+        .x-story__head { padding-top: calc(72px + var(--x-sat)); }
+        .x-stages { min-height: 186px; }
+        .x-stage { padding: 18px 18px; }
+        .x-h2 { overflow-wrap: anywhere; }
+        .x-call { font-size: 16px; }
+        .x-plans { scroll-padding-inline: 9vw; }
+        .x-cta { padding-inline: 16px; border-radius: 28px; }
+        .x-cta .x-btn--lg { padding-inline: 24px; font-size: 17px; max-width: 100%; }
+        .x-hero .x-btns .x-btn { max-width: 100%; }
+        .x-foot__row { flex-direction: column; align-items: flex-start; }
+        .x-foot nav { margin-inline-start: -12px; }
+      }
+      @media (max-width: 374px) {
+        .x-btn--lg { padding-inline: 20px; font-size: 16px; }
+        .x-faq__q { padding-inline: 16px; font-size: 16px; }
+        .x-faq__a p { padding-inline: 16px; }
+        .x-bullets li { padding-inline: 14px; font-size: 16px; }
+        .x-plan { padding-inline: 20px; }
+      }
+      @media (max-height: 380px) {
+        .x-story { height: auto; padding-block: 60px; }
+        .x-story__pin { position: relative; height: auto; overflow: visible; }
+        .x-story__head { padding-top: 0; }
+        .x-path { display: none; }
+        .x-stages { display: grid; gap: 12px; min-height: 0; margin-top: 24px; }
+        .x-stage { position: relative; inset: auto; opacity: 1; transform: none; }
+      }
+
+      /* app showcase */
+      .x-show { position: relative; perspective: 1400px; }
+      .x-show__grid { display: flex; flex-direction: column; align-items: center; gap: 28px; margin-top: 44px; }
+      .x-phone-wrap { position: relative; display: grid; place-items: center; }
+      .x-phone-wrap::before { content: ""; position: absolute; width: 150%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(139, 92, 246, 0.42), rgba(109, 40, 217, 0.12) 45%, transparent 68%); pointer-events: none; }
+      .x-phone { position: relative; width: min(270px, 68vw); padding: 11px; border-radius: 50px; background: linear-gradient(145deg, #a4a7ae, #4a4d54 18%, #24262a 50%, #5d6067 82%, #b4b6bc); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 40px 90px rgba(0, 0, 0, 0.6), 0 0 80px rgba(139, 92, 246, 0.45), 0 0 160px rgba(109, 40, 217, 0.25); transform-origin: 50% 70%; will-change: transform; }
+      .x-phone::before { content: ""; position: absolute; inset: 4px; border-radius: 46px; background: #050506; }
+      .x-phone::after { content: ""; position: absolute; left: -3px; top: 22%; width: 3px; height: 58px; border-radius: 3px 0 0 3px; background: linear-gradient(180deg, #8a8d94, #4a4d54); box-shadow: 0 74px 0 #6b6e75; }
+      .x-phone__side { position: absolute; right: -3px; top: 28%; width: 3px; height: 84px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #8a8d94, #4a4d54); }
+      .x-phone__screen { position: relative; z-index: 1; aspect-ratio: 946 / 2048; border-radius: 40px; overflow: hidden; background: #000; }
+      .x-phone__screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .x-phone__screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255, 255, 255, 0.14), transparent 32%); pointer-events: none; }
+      .x-phone__island { position: absolute; top: 9px; left: 50%; z-index: 2; width: 31%; height: 24px; transform: translateX(-50%); background: #000; border-radius: 20px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
+      .x-calls { display: grid; gap: 12px; width: min(100%, 420px); }
+      .x-call { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 22px; background: rgba(28, 29, 33, 0.78); border: 1px solid var(--x-line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-size: 17px; font-weight: 700; line-height: 1.6; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3); }
+      .x-call .x-ico { width: 46px; height: 46px; border-radius: 14px; flex: none; }
+      .x-call .x-ico svg { width: 22px; height: 22px; }
+      .x-js .x-call { opacity: 0; transform: translateY(20px) scale(0.96); transition: opacity 0.7s var(--x-ease), transform 0.7s var(--x-ease), border-color 0.5s; }
+      .x-js .x-call.is-on { opacity: 1; transform: none; border-color: rgba(167, 139, 250, 0.45); }
+      @media (min-width: 900px) {
+        .x-show__grid { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: repeat(3, auto); gap: 24px 48px; }
+        .x-phone-wrap { grid-column: 2; grid-row: 1 / 4; }
+        .x-phone { width: 300px; }
+        .x-calls { display: contents; }
+        .x-call { max-width: 320px; }
+        .x-call:nth-child(1) { grid-column: 1; grid-row: 1; justify-self: end; }
+        .x-call:nth-child(2) { grid-column: 3; grid-row: 2; justify-self: start; }
+        .x-call:nth-child(3) { grid-column: 1; grid-row: 3; justify-self: end; }
+      }
+
+      /* features */
+      .x-feats { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 44px; perspective: 1200px; }
+      .x-card { position: relative; display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 24px; background: linear-gradient(160deg, rgba(43, 45, 49, 0.75), rgba(28, 29, 33, 0.65)); border: 1px solid var(--x-line); transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.5s var(--x-ease); isolation: isolate; }
+      .x-card::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--x-a), transparent 0 60%, var(--x-v) 75%, var(--x-p) 85%, transparent 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: x-rot 5s linear infinite; opacity: 0.5; transition: opacity 0.4s; pointer-events: none; }
+      .x-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(139, 92, 246, 0.2), transparent 60%); opacity: 0; transition: opacity 0.4s; }
+      .x-card:hover::before, .x-card:hover::after { opacity: 1; }
+      .x-js .x-card.x-rv.is-in { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: opacity 0.9s var(--x-ease) calc(var(--d, 0) * 90ms), filter 0.9s var(--x-ease) calc(var(--d, 0) * 90ms), transform 0.6s var(--x-ease); }
+      .x-js .x-card.x-rv.is-in.is-tilting, .x-card.is-tilting { transition: transform 0.1s linear; }
+      .x-ico { width: 52px; height: 52px; flex: none; border-radius: 16px; display: grid; place-items: center; color: var(--x-l); background: linear-gradient(145deg, rgba(139, 92, 246, 0.25), rgba(109, 40, 217, 0.08)); border: 1px solid rgba(167, 139, 250, 0.32); box-shadow: 0 0 24px rgba(139, 92, 246, 0.25); }
+      .x-ico svg { width: 26px; height: 26px; }
+      .x-card h3 { font-size: 19px; font-weight: 900; line-height: 1.5; }
+      .x-card p { color: var(--x-mute); font-size: 16px; line-height: 1.7; }
+      @media (min-width: 640px) { .x-feats { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+      @media (min-width: 980px) { .x-feats { grid-template-columns: repeat(3, 1fr); } .x-card { flex-direction: column; align-items: flex-start; padding: 28px 26px; } .x-card h3 { margin-top: 8px; font-size: 21px; } }
+
+      /* security split */
+      .x-split { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+      .x-media { position: relative; border-radius: 32px; overflow: hidden; border: 1px solid var(--x-line); box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5), 0 0 80px rgba(109, 40, 217, 0.2); aspect-ratio: 4 / 3; }
+      .x-media img { display: block; width: 100%; height: 118%; object-fit: cover; will-change: transform; filter: saturate(1.15) contrast(1.05); }
+      .x-media::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% 50%, #c4b5fd, #8b5cf6 75%); mix-blend-mode: multiply; opacity: 0.85; pointer-events: none; }
+      .x-media { background: #000; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5), 0 0 90px rgba(139, 92, 246, 0.3); }
+      .x-media::after { z-index: 2; }
+      .x-media::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 80px rgba(19, 20, 23, 0.7); pointer-events: none; }
+      .x-bullets { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; }
+      .x-bullets li { display: flex; gap: 14px; align-items: center; padding: 14px 18px; min-height: 60px; border-radius: 20px; background: var(--x-glass); border: 1px solid var(--x-line); font-size: 17px; font-weight: 700; }
+      .x-bullets li > span { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(139, 92, 246, 0.2); color: var(--x-l); border: 1px solid rgba(167, 139, 250, 0.38); }
+      .x-bullets svg { width: 16px; height: 16px; }
+      @media (min-width: 860px) { .x-split { grid-template-columns: 1fr 1fr; gap: 72px; } }
+
+      /* globe */
+      .x-globe { position: relative; width: min(600px, 100%); margin: 36px auto 0; aspect-ratio: 1 / 1; overflow: hidden; -webkit-mask: radial-gradient(circle closest-side at 50% 50%, #000 90%, transparent 100%); mask: radial-gradient(circle closest-side at 50% 50%, #000 90%, transparent 100%); }
+      .x-globe__inner { position: absolute; inset: 0; will-change: transform; transform-origin: 50% 50%; transform: scale(0.86); }
+      .x-globe img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; -webkit-mask: radial-gradient(circle closest-side at 50.3% 47%, #000 84%, transparent 96%); mask: radial-gradient(circle closest-side at 50.3% 47%, #000 84%, transparent 96%); }
+      @media (max-width: 899px) {
+        .x-globe { width: min(440px, 100%); margin-top: 8px; }
+        .x-marquee { margin-top: 20px; padding-bottom: 8px; }
+        #servers { padding-bottom: 96px; }
+      }
+      .x-pin { position: absolute; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--x-v); box-shadow: 0 0 12px var(--x-p), 0 0 4px #fff; }
+      .x-pin::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--x-v); animation: x-ping 2.4s ease-out infinite; animation-delay: var(--dl, 0s); }
+      @keyframes x-ping { from { transform: scale(1); opacity: 1; } to { transform: scale(4.5); opacity: 0; } }
+      .x-marquee { margin-top: 36px; display: grid; gap: 12px; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); direction: ltr; overflow: hidden; }
+      .x-track { display: flex; width: max-content; gap: 12px; animation: x-marq 40s linear infinite; }
+      .x-track--rev { animation-direction: reverse; animation-duration: 46s; }
+      .x-marquee:hover .x-track { animation-play-state: paused; }
+      @keyframes x-marq { to { transform: translateX(-50%); } }
+      .x-loc-chip { direction: rtl; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--x-glass); border: 1px solid var(--x-line); font-weight: 700; font-size: 16px; white-space: nowrap; }
+      .x-loc-chip span { font-size: 20px; }
+
+      /* pricing */
+      .x-plans { display: flex; gap: 14px; margin: 40px calc(-1 * max(20px, env(safe-area-inset-left))) 0; padding: 20px 9vw 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; text-align: right; }
+      .x-plans::-webkit-scrollbar { display: none; }
+      .x-plan { position: relative; flex: 0 0 min(82vw, 320px); scroll-snap-align: center; display: flex; flex-direction: column; padding: 30px 24px 24px; border-radius: 28px; background: linear-gradient(170deg, rgba(43, 45, 49, 0.78), rgba(28, 29, 33, 0.62)); border: 1px solid var(--x-line); }
+      .x-plan--pop { background: linear-gradient(170deg, rgba(76, 52, 140, 0.5), rgba(28, 29, 33, 0.75)); border-color: transparent; box-shadow: 0 0 50px rgba(139, 92, 246, 0.35); }
+      .x-plan--pop::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; background: conic-gradient(from var(--x-a), var(--x-d), var(--x-v), #fff, var(--x-p), var(--x-d)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: x-rot 4s linear infinite; pointer-events: none; }
+      .x-plan__badge { position: absolute; top: -15px; right: 24px; padding: 2px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 1.9; background: linear-gradient(135deg, var(--x-v), var(--x-p)); color: #fff; box-shadow: 0 4px 18px rgba(139, 92, 246, 0.6); }
+      .x-plan__kicker { color: var(--x-mute); font-size: 15px; }
+      .x-plan h3 { font-size: clamp(32px, 8vw, 40px); font-weight: 900; line-height: 1.3; }
+      .x-plan ul { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 10px; flex: 1; }
+      .x-plan li { display: flex; gap: 10px; align-items: center; color: var(--x-text); font-size: 16px; }
+      .x-plan li svg { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: rgba(139, 92, 246, 0.22); color: var(--x-l); }
+      .x-plan .x-btn { width: 100%; font-size: 15px; padding: 0 16px; }
+      .x-dots { display: flex; justify-content: center; gap: 2px; margin-top: 8px; }
+      .x-plan.is-pick { animation: x-pick 0.6s var(--x-ease); }
+      @keyframes x-pick { 40% { transform: scale(1.03); box-shadow: 0 0 40px rgba(139, 92, 246, 0.5); } }
+      .x-dots button { width: 48px; height: 48px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; padding: 0; }
+      .x-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--x-line2); transition: width 0.4s var(--x-ease), background 0.3s; }
+      .x-dots button[aria-current="true"]::before { width: 24px; background: var(--x-v); box-shadow: 0 0 10px var(--x-p); }
+      .x-buy { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 32px; }
+      @media (min-width: 900px) {
+        .x-plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-inline: 0; padding: 20px 0 0; overflow: visible; }
+        .x-plan { flex: none; }
+        .x-dots { display: none; }
+      }
+
+      /* faq */
+      .x-faq { max-width: 760px; margin: 40px auto 0; display: grid; gap: 10px; }
+      .x-faq__item { border-radius: 22px; background: var(--x-glass); border: 1px solid var(--x-line); transition: border-color 0.3s, background 0.3s; }
+      .x-faq__item.is-open { border-color: rgba(167, 139, 250, 0.5); background: rgba(43, 45, 49, 0.75); }
+      .x-faq__q { width: 100%; min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 22px; background: none; border: 0; color: var(--x-text); font-family: var(--x-font); font-size: 17px; font-weight: 700; line-height: 1.6; text-align: right; cursor: pointer; }
+      .x-faq__q i { flex: none; position: relative; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--x-line2); transition: transform 0.5s var(--x-ease), background 0.3s; }
+      .x-faq__q i::before, .x-faq__q i::after { content: ""; position: absolute; top: 50%; left: 50%; width: 11px; height: 1.5px; margin: -0.75px 0 0 -5.5px; background: currentColor; }
+      .x-faq__q i::after { transform: rotate(90deg); }
+      .x-faq__item.is-open .x-faq__q i { transform: rotate(135deg); background: var(--x-p); border-color: var(--x-p); }
+      .x-faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--x-ease); }
+      .x-faq__item.is-open .x-faq__a { grid-template-rows: 1fr; }
+      .x-faq__a > div { overflow: hidden; }
+      .x-faq__a p { padding: 0 22px 20px; color: var(--x-mute); font-size: 16px; }
+
+      /* cta */
+      .x-cta { position: relative; text-align: center; overflow: hidden; border-radius: 36px; padding: clamp(48px, 9vw, 100px) 20px; background: radial-gradient(ellipse at 50% 120%, rgba(139, 92, 246, 0.55), rgba(109, 40, 217, 0.2) 40%, transparent 70%), linear-gradient(180deg, var(--x-bg2), var(--x-bg)); border: 1px solid var(--x-line); isolation: isolate; }
+      .x-cta::before { content: ""; position: absolute; width: 600px; height: 600px; left: 50%; top: 100%; margin: -300px 0 0 -300px; border-radius: 50%; background: radial-gradient(circle, rgba(167, 139, 250, 0.45), transparent 65%); filter: blur(30px); z-index: -1; animation: x-breathe 6s ease-in-out infinite; }
+      @keyframes x-breathe { 50% { transform: scale(1.25); opacity: 0.7; } }
+      .x-cta__bg { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 35% 76%; opacity: 0.75; pointer-events: none; }
+      .x-cta__shade { position: absolute; inset: 0; z-index: -2; background: radial-gradient(ellipse 70% 60% at 50% 48%, rgba(19, 20, 23, 0.62), rgba(19, 20, 23, 0.3) 75%), linear-gradient(180deg, rgba(19, 20, 23, 0.55) 0%, rgba(19, 20, 23, 0.15) 45%, rgba(19, 20, 23, 0.6) 100%); pointer-events: none; }
+      .x-cta h2, .x-cta .x-lead { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6); }
+      .x-cta .x-lead { color: var(--x-text); }
+      .x-cta .x-hero__mark { width: clamp(110px, 26vw, 170px); margin: 0 auto 8px; }
+      .x-cta h2 { font-size: clamp(32px, 8vw, 72px); font-weight: 900; line-height: 1.3; }
+      .x-cta .x-buy { margin-top: 28px; }
+
+      /* footer */
+      .x-foot { border-top: 1px solid var(--x-line); padding-block: 40px calc(36px + var(--x-sab)); margin-top: 72px; }
+      .x-foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+      .x-foot__brand p { color: var(--x-mute); font-size: 16px; margin-top: 4px; max-width: 36ch; }
+      .x-foot nav { display: flex; flex-wrap: wrap; gap: 2px; }
+      .x-foot nav a { color: var(--x-mute); font-size: 16px; padding: 10px 12px; min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; }
+      .x-foot nav a:hover { color: var(--x-text); }
+      .x-foot__small { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; color: var(--x-mute); font-size: 15px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--x-line); }
+
+      /* sticky mobile buy */
+      .x-sticky { position: fixed; z-index: 80; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); bottom: calc(12px + var(--x-sab)); transform: translateY(calc(100% + 30px + var(--x-sab))); transition: transform 0.5s var(--x-ease); }
+      .x-sticky.is-show { transform: none; }
+      .x-sticky .x-btn { width: 100%; min-height: 56px; font-size: 17px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 30px rgba(139, 92, 246, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+      @media (max-width: 899px) { .x-foot { padding-bottom: calc(100px + var(--x-sab)); } }
+      @media (min-width: 900px) { .x-sticky { display: none; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .x-js .x-intro { display: none; }
+        .x-w, .x-fade-up { animation: none; opacity: 1; transform: none; filter: none; }
+        .x-js .x-rv, .x-js .x-call { opacity: 1; transform: none; filter: none; transition: none; }
+        .x-track, .x-card::before, .x-plan--pop::before, .x-pin::after, .x-cta::before, .x-btn--glow::before, .x-btn--glow::after, .x-hero__mark::before, .x-hero__mark .x-logo-img, .x-scroll::after, .x-pl__f, .x-pl__s, .x-neb { animation: none; }
+        .x-ill * { animation: none !important; }
+        .x-cursor { display: none; }
+      }
+    </style>
+      <style>.x-review__stars{color:#fbbf24;letter-spacing:3px;font-size:18px;margin:0 0 10px;direction:ltr;text-align:right}.x-review__name{margin-top:14px;font-size:16px;opacity:.9}</style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.7.4.9.9.9.4 0 .6-.2.9-.4l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L23 5.2c.3-1.4-.5-2-1.6-1.6ZM9.3 13.6l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2-1.5-4.7Z"/></symbol>
+      <symbol id="chk" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </svg>
+    <div class="x-intro" aria-hidden="true"><span class="x-intro__glow"></span><img class="x-logo-img" src="logo.png" data-img="images.logo" alt="" /></div>
+    <div class="page" id="top">
+      <div class="x-progress" aria-hidden="true"></div>
+      <div class="x-cursor" aria-hidden="true"></div>
+
+      <header class="x-nav">
+        <div class="x-nav__bar">
+          <a class="x-brand" href="#top" aria-label="راحت‌گذر، بازگشت به بالا"><img class="x-logo-img" src="logo.png" data-img="images.logo" alt="" width="44" height="44" /><x-t data-k="brand.name">راحت‌گذر</x-t></a>
+          <nav class="x-nav__links" aria-label="بخش‌ها" data-list="nav">
+            <a href="#features">ویژگی‌ها</a>
+            <a href="#app">اپ</a>
+            <a href="#pricing">پلن‌ها</a>
+            <a href="#faq">سوالات</a>
+          </nav>
+          <a class="x-btn x-btn--tg x-btn--sm x-nav__cta x-mag" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg" /></svg><x-t data-k="buttons.buyShort">خرید اشتراک</x-t></a>
+          <button class="x-burger" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="x-menu"><span></span></button>
+        </div>
+      </header>
+
+      <div class="x-menu" id="x-menu" aria-hidden="true">
+        <nav aria-label="منوی اصلی" data-list="menu">
+          <a href="#how" style="--i: 0">چطور کار می‌کند</a>
+          <a href="#app" style="--i: 1">اپ</a>
+          <a href="#features" style="--i: 2">ویژگی‌ها</a>
+          <a href="#servers" style="--i: 3">سرورها</a>
+          <a href="#pricing" style="--i: 4">پلن‌ها</a>
+          <a href="#faq" style="--i: 5">سوالات</a>
+        </nav>
+        <div class="x-menu__foot">
+          <a class="x-btn x-btn--tg x-btn--lg" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg" /></svg><x-t data-k="buttons.buyTelegram">خرید از ربات تلگرام</x-t></a>
+          <a class="x-handle" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener"><x-t data-k="links.telegramHandle">@CONNECTIXVPNBOT</x-t></a>
+        </div>
+      </div>
+
+      <div class="x-sticky">
+        <a class="x-btn x-btn--tg" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener" tabindex="-1"><svg aria-hidden="true"><use href="#tg" /></svg><x-t data-k="buttons.buyShort">خرید اشتراک</x-t></a>
+      </div>
+
+      <main class="main">
+        <div class="x-root">
+          <!-- HERO -->
+          <section class="x-hero" id="hero">
+            <div class="x-hero__bg" aria-hidden="true">
+              <div class="x-neb x-neb--1"></div><div class="x-neb x-neb--2"></div><div class="x-neb x-neb--3"></div>
+            </div>
+            <div class="x-hero__space" aria-hidden="true">
+              <canvas class="x-particles"></canvas>
+              <div class="x-pl x-pl--a" data-d="0.9" style="--g: rgba(143, 168, 255, 0.5); --fl: 10s">
+                <div class="x-pl__f"><svg viewBox="0 0 200 200" focusable="false"><defs><clipPath id="x-pc-a"><circle cx="100" cy="100" r="80" /></clipPath><radialGradient id="x-sh-a" cx="0.32" cy="0.28" r="0.82"><stop offset="0" stop-color="#fff" stop-opacity=".32" /><stop offset=".34" stop-color="#fff" stop-opacity="0" /><stop offset=".6" stop-color="#120a2a" stop-opacity="0" /><stop offset="1" stop-color="#120a2a" stop-opacity=".8" /></radialGradient><g id="x-st-a"><rect x="-160" y="-80" width="22" height="360" /><rect x="-114" y="-80" width="12" height="360" /><rect x="-82" y="-80" width="30" height="360" /><rect x="-30" y="-80" width="10" height="360" /><rect x="0" y="-80" width="22" height="360" /><rect x="46" y="-80" width="12" height="360" /><rect x="78" y="-80" width="30" height="360" /><rect x="130" y="-80" width="10" height="360" /><rect x="160" y="-80" width="22" height="360" /><rect x="206" y="-80" width="12" height="360" /><rect x="238" y="-80" width="30" height="360" /><rect x="290" y="-80" width="10" height="360" /><rect x="320" y="-80" width="22" height="360" /><rect x="366" y="-80" width="12" height="360" /><rect x="398" y="-80" width="30" height="360" /><rect x="450" y="-80" width="10" height="360" /></g></defs><g clip-path="url(#x-pc-a)"><circle cx="100" cy="100" r="80" fill="#8fa8ff" /><g transform="rotate(-18 100 100)"><g class="x-pl__s" style="--sp: 26s"><use href="#x-st-a" fill="#5b5fc7" opacity=".42" /><use href="#x-st-a" x="30" fill="#fff" opacity=".16" /></g></g><circle cx="132" cy="124" r="80" fill="#120a2a" opacity=".3" /><circle cx="100" cy="100" r="80" fill="url(#x-sh-a)" /></g><circle cx="100" cy="100" r="79" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5" /></svg></div>
+              </div>
+              <div class="x-pl x-pl--b" data-d="0.6" style="--g: rgba(185, 166, 255, 0.45); --fl: 12s; --fd: -4s">
+                <div class="x-pl__f"><svg viewBox="0 0 300 200">
+                  <g transform="rotate(-14 150 100)"><ellipse cx="150" cy="100" rx="138" ry="30" fill="none" stroke="#d9a6c8" stroke-width="10" stroke-opacity=".55" /></g>
+                  <defs><clipPath id="x-pc-b"><circle cx="100" cy="100" r="80" /></clipPath><radialGradient id="x-sh-b" cx="0.32" cy="0.28" r="0.82"><stop offset="0" stop-color="#fff" stop-opacity=".32" /><stop offset=".34" stop-color="#fff" stop-opacity="0" /><stop offset=".6" stop-color="#120a2a" stop-opacity="0" /><stop offset="1" stop-color="#120a2a" stop-opacity=".8" /></radialGradient><g id="x-st-b"><rect x="-160" y="-80" width="22" height="360" /><rect x="-114" y="-80" width="12" height="360" /><rect x="-82" y="-80" width="30" height="360" /><rect x="-30" y="-80" width="10" height="360" /><rect x="0" y="-80" width="22" height="360" /><rect x="46" y="-80" width="12" height="360" /><rect x="78" y="-80" width="30" height="360" /><rect x="130" y="-80" width="10" height="360" /><rect x="160" y="-80" width="22" height="360" /><rect x="206" y="-80" width="12" height="360" /><rect x="238" y="-80" width="30" height="360" /><rect x="290" y="-80" width="10" height="360" /><rect x="320" y="-80" width="22" height="360" /><rect x="366" y="-80" width="12" height="360" /><rect x="398" y="-80" width="30" height="360" /><rect x="450" y="-80" width="10" height="360" /></g></defs>
+                  <g transform="translate(50 0)"><g clip-path="url(#x-pc-b)"><circle cx="100" cy="100" r="80" fill="#b9a6ff" /><g transform="rotate(-24 100 100)"><g class="x-pl__s" style="--sp: 34s; --dir: reverse"><use href="#x-st-b" fill="#5b5fc7" opacity=".3" /><use href="#x-st-b" x="34" fill="#d9a6c8" opacity=".35" /></g></g><circle cx="132" cy="124" r="80" fill="#120a2a" opacity=".3" /><circle cx="100" cy="100" r="80" fill="url(#x-sh-b)" /></g></g>
+                  <g transform="rotate(-14 150 100)"><path d="M12 100 A138 30 0 0 0 288 100" fill="none" stroke="#d9a6c8" stroke-width="10" /><path d="M24 104 A126 24 0 0 0 276 104" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" /></g>
+                </svg></div>
+              </div>
+              <div class="x-pl x-pl--c" data-d="1.3" style="--g: rgba(217, 166, 200, 0.5); --fl: 7s; --fd: -2s">
+                <div class="x-pl__f"><svg viewBox="0 0 200 200" focusable="false"><defs><clipPath id="x-pc-c"><circle cx="100" cy="100" r="80" /></clipPath><radialGradient id="x-sh-c" cx="0.32" cy="0.28" r="0.82"><stop offset="0" stop-color="#fff" stop-opacity=".32" /><stop offset=".34" stop-color="#fff" stop-opacity="0" /><stop offset=".6" stop-color="#120a2a" stop-opacity="0" /><stop offset="1" stop-color="#120a2a" stop-opacity=".8" /></radialGradient><g id="x-st-c"><rect x="-160" y="-80" width="22" height="360" /><rect x="-114" y="-80" width="12" height="360" /><rect x="-82" y="-80" width="30" height="360" /><rect x="-30" y="-80" width="10" height="360" /><rect x="0" y="-80" width="22" height="360" /><rect x="46" y="-80" width="12" height="360" /><rect x="78" y="-80" width="30" height="360" /><rect x="130" y="-80" width="10" height="360" /><rect x="160" y="-80" width="22" height="360" /><rect x="206" y="-80" width="12" height="360" /><rect x="238" y="-80" width="30" height="360" /><rect x="290" y="-80" width="10" height="360" /><rect x="320" y="-80" width="22" height="360" /><rect x="366" y="-80" width="12" height="360" /><rect x="398" y="-80" width="30" height="360" /><rect x="450" y="-80" width="10" height="360" /></g></defs><g clip-path="url(#x-pc-c)"><circle cx="100" cy="100" r="80" fill="#d9a6c8" /><g transform="rotate(-10 100 100)"><g class="x-pl__s" style="--sp: 18s"><use href="#x-st-c" fill="#b9a6ff" opacity=".45" /></g></g><circle cx="132" cy="124" r="80" fill="#120a2a" opacity=".3" /><circle cx="100" cy="100" r="80" fill="url(#x-sh-c)" /></g></svg></div>
+              </div>
+              <div class="x-pl x-pl--d" data-d="1.1" style="--g: rgba(168, 228, 240, 0.45); --fl: 9s; --fd: -6s">
+                <div class="x-pl__f"><svg viewBox="0 0 200 200" focusable="false"><defs><clipPath id="x-pc-d"><circle cx="100" cy="100" r="80" /></clipPath><radialGradient id="x-sh-d" cx="0.32" cy="0.28" r="0.82"><stop offset="0" stop-color="#fff" stop-opacity=".32" /><stop offset=".34" stop-color="#fff" stop-opacity="0" /><stop offset=".6" stop-color="#120a2a" stop-opacity="0" /><stop offset="1" stop-color="#120a2a" stop-opacity=".8" /></radialGradient><g id="x-st-d"><rect x="-160" y="-80" width="22" height="360" /><rect x="-114" y="-80" width="12" height="360" /><rect x="-82" y="-80" width="30" height="360" /><rect x="-30" y="-80" width="10" height="360" /><rect x="0" y="-80" width="22" height="360" /><rect x="46" y="-80" width="12" height="360" /><rect x="78" y="-80" width="30" height="360" /><rect x="130" y="-80" width="10" height="360" /><rect x="160" y="-80" width="22" height="360" /><rect x="206" y="-80" width="12" height="360" /><rect x="238" y="-80" width="30" height="360" /><rect x="290" y="-80" width="10" height="360" /><rect x="320" y="-80" width="22" height="360" /><rect x="366" y="-80" width="12" height="360" /><rect x="398" y="-80" width="30" height="360" /><rect x="450" y="-80" width="10" height="360" /></g></defs><g clip-path="url(#x-pc-d)"><circle cx="100" cy="100" r="80" fill="#a8e4f0" /><g transform="rotate(-30 100 100)"><g class="x-pl__s" style="--sp: 22s; --dir: reverse"><use href="#x-st-d" fill="#8fa8ff" opacity=".45" /><use href="#x-st-d" x="40" fill="#fff" opacity=".2" /></g></g><circle cx="132" cy="124" r="80" fill="#120a2a" opacity=".3" /><circle cx="100" cy="100" r="80" fill="url(#x-sh-d)" /></g></svg></div>
+              </div>
+              <div class="x-pl x-pl--e" data-d="0.75" style="--g: rgba(91, 95, 199, 0.55); --fl: 11s; --fd: -3s">
+                <div class="x-pl__f"><svg viewBox="0 0 200 200" focusable="false"><defs><clipPath id="x-pc-e"><circle cx="100" cy="100" r="80" /></clipPath><radialGradient id="x-sh-e" cx="0.32" cy="0.28" r="0.82"><stop offset="0" stop-color="#fff" stop-opacity=".32" /><stop offset=".34" stop-color="#fff" stop-opacity="0" /><stop offset=".6" stop-color="#120a2a" stop-opacity="0" /><stop offset="1" stop-color="#120a2a" stop-opacity=".8" /></radialGradient><g id="x-st-e"><rect x="-160" y="-80" width="22" height="360" /><rect x="-114" y="-80" width="12" height="360" /><rect x="-82" y="-80" width="30" height="360" /><rect x="-30" y="-80" width="10" height="360" /><rect x="0" y="-80" width="22" height="360" /><rect x="46" y="-80" width="12" height="360" /><rect x="78" y="-80" width="30" height="360" /><rect x="130" y="-80" width="10" height="360" /><rect x="160" y="-80" width="22" height="360" /><rect x="206" y="-80" width="12" height="360" /><rect x="238" y="-80" width="30" height="360" /><rect x="290" y="-80" width="10" height="360" /><rect x="320" y="-80" width="22" height="360" /><rect x="366" y="-80" width="12" height="360" /><rect x="398" y="-80" width="30" height="360" /><rect x="450" y="-80" width="10" height="360" /></g></defs><g clip-path="url(#x-pc-e)"><circle cx="100" cy="100" r="80" fill="#5b5fc7" /><g transform="rotate(-16 100 100)"><g class="x-pl__s" style="--sp: 30s"><use href="#x-st-e" fill="#b9a6ff" opacity=".35" /><use href="#x-st-e" x="28" fill="#8fa8ff" opacity=".3" /></g></g><circle cx="132" cy="124" r="80" fill="#120a2a" opacity=".3" /><circle cx="100" cy="100" r="80" fill="url(#x-sh-e)" /></g><circle cx="100" cy="100" r="79" fill="none" stroke="#b9a6ff" stroke-opacity=".3" stroke-width="1.5" /></svg></div>
+              </div>
+              <div class="x-pl x-pl--f" data-d="1.5" style="--g: rgba(168, 228, 240, 0.5); --fl: 8s; --fd: -5s">
+                <div class="x-pl__f"><svg viewBox="0 0 200 200" focusable="false"><defs><clipPath id="x-pc-f"><circle cx="100" cy="100" r="80" /></clipPath><radialGradient id="x-sh-f" cx="0.32" cy="0.28" r="0.82"><stop offset="0" stop-color="#fff" stop-opacity=".32" /><stop offset=".34" stop-color="#fff" stop-opacity="0" /><stop offset=".6" stop-color="#120a2a" stop-opacity="0" /><stop offset="1" stop-color="#120a2a" stop-opacity=".8" /></radialGradient><g id="x-st-f"><rect x="-160" y="-80" width="22" height="360" /><rect x="-114" y="-80" width="12" height="360" /><rect x="-82" y="-80" width="30" height="360" /><rect x="-30" y="-80" width="10" height="360" /><rect x="0" y="-80" width="22" height="360" /><rect x="46" y="-80" width="12" height="360" /><rect x="78" y="-80" width="30" height="360" /><rect x="130" y="-80" width="10" height="360" /><rect x="160" y="-80" width="22" height="360" /><rect x="206" y="-80" width="12" height="360" /><rect x="238" y="-80" width="30" height="360" /><rect x="290" y="-80" width="10" height="360" /><rect x="320" y="-80" width="22" height="360" /><rect x="366" y="-80" width="12" height="360" /><rect x="398" y="-80" width="30" height="360" /><rect x="450" y="-80" width="10" height="360" /></g></defs><g clip-path="url(#x-pc-f)"><circle cx="100" cy="100" r="80" fill="#8fa8ff" /><g transform="rotate(-22 100 100)"><g class="x-pl__s" style="--sp: 16s"><use href="#x-st-f" fill="#a8e4f0" opacity=".5" /></g></g><circle cx="132" cy="124" r="80" fill="#120a2a" opacity=".3" /><circle cx="100" cy="100" r="80" fill="url(#x-sh-f)" /></g></svg></div>
+              </div>
+            </div>
+            <div class="x-wrap">
+              <div class="x-hero__grid">
+                <div class="x-hero__par"><div class="x-hero__mark x-fade-up" style="--t: 0.85s"><img class="x-logo-img" src="logo.png" data-img="images.logo" alt="لوگوی راحت‌گذر" /></div></div>
+                <div class="x-hero__copy">
+                  <span class="x-eyebrow x-fade-up" style="--t: 0.95s" data-k="hero.eyebrow">راحت‌گذر · VPN سریع و امن</span>
+                  <h1 data-h1="hero.title">
+                    <span class="x-w" style="--i: 0">دروازه</span> <span class="x-w" style="--i: 1">شما</span> <span class="x-w" style="--i: 2">به</span> <span class="x-w" style="--i: 3">اینترنتی</span> <span class="x-w" style="--i: 4"><b class="x-hl">سریع‌تر</b>،</span> <span class="x-w" style="--i: 5"><b class="x-hl">امن‌تر</b></span> <span class="x-w" style="--i: 6">و</span> <span class="x-w" style="--i: 7"><b class="x-hl">خصوصی‌تر</b>.</span>
+                  </h1>
+                  <p class="x-hero__sub x-fade-up" style="--t: 1.75s" data-k="hero.subtitle">اتصال با یک لمس، با پروتکل V2Ray و سرورهای پرسرعت.</p>
+                  <div class="x-btns x-fade-up" style="--t: 1.9s">
+                    <a class="x-btn x-btn--tg x-btn--lg x-mag" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg" /></svg><x-t data-k="buttons.buyTelegram">خرید از ربات تلگرام</x-t></a>
+                    <a class="x-handle" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg" /></svg><x-t data-k="links.telegramHandle">@CONNECTIXVPNBOT</x-t></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <a class="x-scroll" href="#stats" aria-label="ادامه صفحه"></a>
+          </section>
+
+          <!-- STATS -->
+          <section class="x-stats" id="stats" aria-label="راحت‌گذر در یک نگاه">
+            <div class="x-wrap">
+              <div class="x-stats__row">
+                <div class="x-stat x-rv" style="--d: 0"><span class="x-stat__fig x-grad" data-k="stats.0.fig">۱ لمس</span><span class="x-stat__label" data-k="stats.0.label">تا اتصال</span></div>
+                <div class="x-stat x-rv" style="--d: 1"><span class="x-stat__fig x-grad x-ltr" data-k="stats.1.fig">V2Ray</span><span class="x-stat__label" data-k="stats.1.label">پروتکل</span></div>
+                <div class="x-stat x-rv" style="--d: 2"><span class="x-stat__fig x-grad" data-k="stats.2.fig">۰</span><span class="x-stat__label" data-k="stats.2.label">لاگ</span></div>
+                <div class="x-stat x-rv" style="--d: 3"><span class="x-stat__fig x-grad"><bdi dir="ltr" data-k="stats.3.fig">۲۴/۷</bdi></span><span class="x-stat__label" data-k="stats.3.label">پشتیبانی</span></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="x-div" aria-hidden="true"></div>
+
+          <!-- HOW IT WORKS -->
+          <section class="x-story" id="how" aria-label="راحت‌گذر چطور کار می‌کند">
+            <div class="x-story__pin">
+              <div class="x-story__img" aria-hidden="true">
+                <svg class="x-defs" width="0" height="0" focusable="false">
+                  <defs>
+                    <linearGradient id="x-ig-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8e4f0" /><stop offset=".5" stop-color="#b9a6ff" /><stop offset="1" stop-color="#d9a6c8" /></linearGradient>
+                    <radialGradient id="x-ig-glow"><stop offset="0" stop-color="#b9a6ff" stop-opacity=".55" /><stop offset="1" stop-color="#b9a6ff" stop-opacity="0" /></radialGradient>
+                    <radialGradient id="x-ig-shade" cx="0.32" cy="0.28" r="0.82"><stop offset="0" stop-color="#fff" stop-opacity=".3" /><stop offset=".4" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#120a2a" stop-opacity=".7" /></radialGradient>
+                    <clipPath id="x-ic"><circle cx="80" cy="55" r="34" /></clipPath>
+                    <symbol id="x-i-phone" viewBox="0 0 120 200">
+                      <rect x="6" y="6" width="108" height="188" rx="30" fill="#5b5fc7" />
+                      <rect x="6" y="6" width="108" height="188" rx="30" fill="none" stroke="#b9a6ff" stroke-width="3" stroke-opacity=".7" />
+                      <rect x="16" y="22" width="88" height="152" rx="20" fill="#1a0f3a" />
+                      <rect x="46" y="12" width="28" height="5" rx="2.5" fill="#2a1659" />
+                      <path d="M60 46 L90 58 V88 C90 110 77 125 60 134 C43 125 30 110 30 88 V58 Z" fill="#b9a6ff" />
+                      <path d="M60 46 L90 58 V88 C90 110 77 125 60 134 Z" fill="#8fa8ff" opacity=".45" />
+                      <circle cx="50" cy="86" r="4" fill="#1a0f3a" /><circle cx="70" cy="86" r="4" fill="#1a0f3a" />
+                      <circle cx="51.5" cy="84.5" r="1.3" fill="#fff" /><circle cx="71.5" cy="84.5" r="1.3" fill="#fff" />
+                      <path d="M53 97 Q60 104 67 97" fill="none" stroke="#1a0f3a" stroke-width="3" stroke-linecap="round" />
+                      <ellipse cx="42" cy="96" rx="5" ry="3" fill="#d9a6c8" /><ellipse cx="78" cy="96" rx="5" ry="3" fill="#d9a6c8" />
+                      <rect x="36" y="148" width="48" height="14" rx="7" fill="#8fa8ff" />
+                      <circle cx="76" cy="155" r="4" fill="#fff" />
+                    </symbol>
+                    <symbol id="x-i-server" viewBox="0 0 130 170">
+                      <path d="M65 4 V18" stroke="#b9a6ff" stroke-width="4" stroke-linecap="round" /><circle cx="65" cy="6" r="6" fill="#d9a6c8" />
+                      <rect x="6" y="20" width="118" height="44" rx="16" fill="#8fa8ff" />
+                      <rect x="6" y="70" width="118" height="44" rx="16" fill="#b9a6ff" />
+                      <rect x="6" y="120" width="118" height="44" rx="16" fill="#8fa8ff" />
+                      <g fill="#5b5fc7" opacity=".55"><rect x="22" y="38" width="44" height="7" rx="3.5" /><rect x="22" y="138" width="44" height="7" rx="3.5" /></g>
+                      <g fill="#a8e4f0"><circle cx="96" cy="42" r="6" /><circle cx="96" cy="142" r="6" /></g>
+                      <circle cx="54" cy="90" r="4" fill="#1a0f3a" /><circle cx="76" cy="90" r="4" fill="#1a0f3a" />
+                      <path d="M58 99 Q65 105 72 99" fill="none" stroke="#1a0f3a" stroke-width="3" stroke-linecap="round" />
+                      <ellipse cx="44" cy="98" rx="5" ry="3" fill="#d9a6c8" /><ellipse cx="86" cy="98" rx="5" ry="3" fill="#d9a6c8" />
+                    </symbol>
+                    <symbol id="x-i-rocket" viewBox="0 0 90 150">
+                      <path d="M22 78 L6 110 L26 104 Z M68 78 L84 110 L64 104 Z" fill="#d9a6c8" />
+                      <path d="M45 8 C66 26 72 58 68 100 H22 C18 58 24 26 45 8 Z" fill="#f1ecff" />
+                      <path d="M45 8 C54 16 60 26 63 36 H27 C30 26 36 16 45 8 Z" fill="#d9a6c8" />
+                      <circle cx="45" cy="60" r="12" fill="#a8e4f0" stroke="#5b5fc7" stroke-width="4" />
+                      <circle cx="41" cy="56" r="3" fill="#fff" />
+                      <rect x="30" y="98" width="30" height="9" rx="3" fill="#5b5fc7" />
+                    </symbol>
+                    <symbol id="x-i-planet" viewBox="0 0 160 110">
+                      <ellipse cx="80" cy="55" rx="72" ry="15" fill="none" stroke="#d9a6c8" stroke-width="6" stroke-opacity=".55" transform="rotate(-14 80 55)" />
+                      <g clip-path="url(#x-ic)"><circle cx="80" cy="55" r="34" fill="#b9a6ff" /><g fill="#5b5fc7" opacity=".35" transform="rotate(-24 80 55)"><rect x="40" y="10" width="10" height="100" /><rect x="62" y="10" width="6" height="100" /><rect x="80" y="10" width="14" height="100" /><rect x="104" y="10" width="5" height="100" /></g><circle cx="80" cy="55" r="34" fill="url(#x-ig-shade)" /></g>
+                      <path d="M8 55 A72 15 0 0 0 152 55" fill="none" stroke="#d9a6c8" stroke-width="6" transform="rotate(-14 80 55)" />
+                    </symbol>
+                    <symbol id="x-i-spark" viewBox="-10 -10 20 20"><path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" /></symbol>
+                  </defs>
+                </svg>
+                <svg class="x-ill x-ill--wide" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+                  <circle cx="1310" cy="660" r="200" fill="url(#x-ig-glow)" class="x-halo" />
+                  <circle cx="330" cy="690" r="190" fill="url(#x-ig-glow)" class="x-halo" style="animation-delay: -1.6s" />
+                  <path d="M1225 640 C1050 420, 600 420, 430 610" fill="none" stroke="url(#x-ig-line)" stroke-width="14" stroke-linecap="round" opacity=".18" />
+                  <path class="x-flow" d="M1225 640 C1050 420, 600 420, 430 610" stroke-width="4" />
+                  <g transform="translate(232 560) scale(1.5)"><g class="x-bob" style="--d: -2s"><use href="#x-i-server" width="130" height="170" /></g></g>
+                  <g transform="translate(1232 505) rotate(8) scale(1.35)"><g class="x-bob"><use href="#x-i-phone" width="120" height="200" /></g></g>
+                  <g transform="translate(290 110) rotate(28) scale(1.1)"><g class="x-bob" style="--d: -1s"><path class="x-flame" d="M34 107 Q45 146 56 107 Z" fill="#ffcf8a" /><use href="#x-i-rocket" width="90" height="150" /></g></g>
+                  <g transform="translate(1200 70) scale(1.6)"><g class="x-bob" style="--d: -3s"><use href="#x-i-planet" width="160" height="110" /></g></g>
+                  <circle cx="1460" cy="420" r="24" fill="#a8e4f0" /><circle cx="1470" cy="428" r="24" fill="#120a2a" opacity=".3" />
+                  <circle cx="150" cy="400" r="14" fill="#8fa8ff" />
+                  <g fill="#fff">
+                    <use class="x-tw" href="#x-i-spark" x="520" y="140" width="22" height="22" />
+                    <use class="x-tw" href="#x-i-spark" x="1080" y="200" width="16" height="16" style="--d: -1s; fill: #d9a6c8" />
+                    <use class="x-tw" href="#x-i-spark" x="1500" y="300" width="20" height="20" style="--d: -2s; fill: #a8e4f0" />
+                    <use class="x-tw" href="#x-i-spark" x="120" y="250" width="18" height="18" style="--d: -.6s" />
+                    <use class="x-tw" href="#x-i-spark" x="820" y="380" width="14" height="14" style="--d: -1.8s; fill: #b9a6ff" />
+                    <use class="x-tw" href="#x-i-spark" x="1150" y="500" width="18" height="18" style="--d: -.3s" />
+                    <use class="x-tw" href="#x-i-spark" x="470" y="520" width="16" height="16" style="--d: -2.4s; fill: #a8e4f0" />
+                    <circle cx="700" cy="110" r="2" /><circle cx="960" cy="90" r="1.5" /><circle cx="1380" cy="320" r="2" /><circle cx="240" cy="480" r="1.5" /><circle cx="60" cy="140" r="2" /><circle cx="1540" cy="600" r="1.5" />
+                  </g>
+                </svg>
+                <svg class="x-ill x-ill--tall" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" focusable="false">
+                  <circle cx="322" cy="740" r="90" fill="url(#x-ig-glow)" class="x-halo" />
+                  <circle cx="80" cy="755" r="85" fill="url(#x-ig-glow)" class="x-halo" style="animation-delay: -1.6s" />
+                  <path d="M285 730 C240 660, 170 660, 128 720" fill="none" stroke="url(#x-ig-line)" stroke-width="10" stroke-linecap="round" opacity=".18" />
+                  <path class="x-flow" d="M285 730 C240 660, 170 660, 128 720" stroke-width="3" />
+                  <g transform="translate(30 690) scale(0.75)"><g class="x-bob" style="--d: -2s"><use href="#x-i-server" width="130" height="170" /></g></g>
+                  <g transform="translate(290 662) rotate(8) scale(0.72)"><g class="x-bob"><use href="#x-i-phone" width="120" height="200" /></g></g>
+                  <g transform="translate(70 70) rotate(28) scale(0.62)"><g class="x-bob" style="--d: -1s"><path class="x-flame" d="M34 107 Q45 146 56 107 Z" fill="#ffcf8a" /><use href="#x-i-rocket" width="90" height="150" /></g></g>
+                  <g transform="translate(255 62) scale(0.8)"><g class="x-bob" style="--d: -3s"><use href="#x-i-planet" width="160" height="110" /></g></g>
+                  <g fill="#fff">
+                    <use class="x-tw" href="#x-i-spark" x="190" y="90" width="14" height="14" />
+                    <use class="x-tw" href="#x-i-spark" x="360" y="200" width="12" height="12" style="--d: -1s; fill: #d9a6c8" />
+                    <use class="x-tw" href="#x-i-spark" x="20" y="200" width="12" height="12" style="--d: -2s; fill: #a8e4f0" />
+                    <use class="x-tw" href="#x-i-spark" x="200" y="770" width="12" height="12" style="--d: -.6s; fill: #b9a6ff" />
+                    <use class="x-tw" href="#x-i-spark" x="365" y="640" width="10" height="10" style="--d: -1.8s" />
+                    <circle cx="150" cy="40" r="1.5" /><circle cx="340" cy="30" r="1.5" /><circle cx="30" cy="620" r="1.5" /><circle cx="250" cy="820" r="1.5" />
+                  </g>
+                </svg>
+              </div>
+              <div class="x-wrap">
+                <div class="x-story__head">
+                  <span class="x-eyebrow" data-k="how.eyebrow">چطور کار می‌کند</span>
+                  <h2 class="x-h2" data-h="how.title">سه قدم تا <span class="x-grad">اینترنت آزاد</span></h2>
+                </div>
+                <svg class="x-path" viewBox="0 0 1000 240" aria-hidden="true">
+                  <defs><linearGradient id="pg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#6d28d9"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient></defs>
+                  <path class="x-path__base" d="M 920 120 C 780 30, 640 210, 500 120 S 220 30, 80 120" />
+                  <path class="x-path__fill" id="x-route" d="M 920 120 C 780 30, 640 210, 500 120 S 220 30, 80 120" />
+                  <g class="x-node is-on"><circle cx="920" cy="120" r="16" /><text x="920" y="200">دستگاه شما</text></g>
+                  <g class="x-node"><circle cx="500" cy="120" r="16" /><text x="500" y="200">تونل V2Ray</text></g>
+                  <g class="x-node"><circle cx="80" cy="120" r="16" /><text x="80" y="200">اینترنت آزاد</text></g>
+                  <circle class="x-packet" r="9" cx="920" cy="120" />
+                </svg>
+                <div class="x-stages">
+                  <div class="x-stage is-on"><p class="x-stage__n" data-k="how.steps.0.n">۰۱ / ۰۳</p><h3 data-k="how.steps.0.title">دستگاه شما</h3><p data-k="how.steps.0.text">اپ را باز کنید و یک لمس بزنید.</p></div>
+                  <div class="x-stage"><p class="x-stage__n" data-k="how.steps.1.n">۰۲ / ۰۳</p><h3 data-k="how.steps.1.title">تونل V2Ray</h3><p data-k="how.steps.1.text">ترافیک شما رمز می‌شود و پنهان می‌ماند.</p></div>
+                  <div class="x-stage"><p class="x-stage__n" data-k="how.steps.2.n">۰۳ / ۰۳</p><h3 data-k="how.steps.2.title">اینترنت آزاد</h3><p data-k="how.steps.2.text">سریع و خصوصی، بدون ردپا.</p></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- APP SHOWCASE -->
+          <section class="x-sec x-show" id="app">
+            <div class="x-wrap">
+              <div class="x-center">
+                <span class="x-eyebrow x-rv" data-k="app.eyebrow">اپ راحت‌گذر</span>
+                <h2 class="x-h2 x-rv" style="--d: 1" data-h="app.title">همه‌چیز در یک <span class="x-grad">اپ ساده</span></h2>
+              </div>
+              <div class="x-show__grid">
+                <div class="x-phone-wrap">
+                  <div class="x-phone">
+                    <span class="x-phone__side" aria-hidden="true"></span>
+                    <span class="x-phone__island" aria-hidden="true"></span>
+                    <div class="x-phone__screen"><img src="app-screen.jpg" data-img="images.appScreen" alt="صفحه اصلی اپ راحت‌گذر با دکمه اتصال" data-alt="app.screenAlt" loading="lazy" width="946" height="2048" /></div>
+                  </div>
+                </div>
+                <div class="x-calls">
+                  <div class="x-call"><span class="x-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></span><x-t data-k="app.callouts.0">اتصال با یک لمس</x-t></div>
+                  <div class="x-call"><span class="x-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><x-t data-k="app.callouts.1">نمایش زمان و ترافیک باقی‌مانده</x-t></div>
+                  <div class="x-call"><span class="x-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></svg></span><x-t data-k="app.callouts.2">انتخاب سرور با پینگ لحظه‌ای</x-t></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="x-div" aria-hidden="true"></div>
+
+          <!-- FEATURES -->
+          <section class="x-sec" id="features">
+            <div class="x-wrap">
+              <div class="x-center">
+                <span class="x-eyebrow x-rv" data-k="features.eyebrow">ویژگی‌ها</span>
+                <h2 class="x-h2 x-rv" style="--d: 1" data-h="features.title">هرچه برای <span class="x-grad">آزادی</span> لازم دارید</h2>
+              </div>
+              <div class="x-feats" data-list="features.items">
+                <article class="x-card x-rv" style="--d: 0">
+                  <div class="x-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg></div>
+                  <div><h3>رمزنگاری قوی</h3><p>داده‌های شما همیشه رمز می‌شوند.</p></div>
+                </article>
+                <article class="x-card x-rv" style="--d: 1">
+                  <div class="x-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg></div>
+                  <div><h3>صفر لاگ</h3><p>هیچ ردی از فعالیت شما ثبت نمی‌شود.</p></div>
+                </article>
+                <article class="x-card x-rv" style="--d: 2">
+                  <div class="x-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="3"/></svg></div>
+                  <div><h3>کیل‌سوییچ هوشمند</h3><p>با قطع اتصال، چیزی لو نمی‌رود.</p></div>
+                </article>
+                <article class="x-card x-rv" style="--d: 3">
+                  <div class="x-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h6l4-6h6M14 18h6M10 12l4 6"/><path d="M17 3l3 3-3 3M17 15l3 3-3 3"/></svg></div>
+                  <div><h3>اسپلیت تانلینگ</h3><p>انتخاب کنید کدام اپ از تونل برود.</p></div>
+                </article>
+                <article class="x-card x-rv" style="--d: 4">
+                  <div class="x-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
+                  <div><h3>ضد تبلیغ و ردیاب</h3><p>تبلیغات و ردیاب‌ها متوقف می‌شوند.</p></div>
+                </article>
+                <article class="x-card x-rv" style="--d: 5">
+                  <div class="x-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6"/><rect x="16" y="8" width="6" height="12" rx="1.5"/></svg></div>
+                  <div><h3>چند دستگاه</h3><p>گوشی، لپ‌تاپ و تبلت با یک حساب.</p></div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECURITY -->
+          <section class="x-sec" id="security" style="padding-top: 0">
+            <div class="x-wrap x-split">
+              <div>
+                <span class="x-eyebrow x-rv" data-k="security.eyebrow">امنیت</span>
+                <h2 class="x-h2 x-rv" style="--d: 1" data-h="security.title">امنیتی که دیده نمی‌شود، <span class="x-grad">اما همیشه هست.</span></h2>
+                <ul class="x-bullets" data-list="security.bullets">
+                  <li class="x-rv" style="--d: 2"><span><svg aria-hidden="true"><use href="#chk" /></svg></span>حسابرسی مستقل امنیتی</li>
+                  <li class="x-rv" style="--d: 3"><span><svg aria-hidden="true"><use href="#chk" /></svg></span>سرورهای فقط-RAM، بدون دیسک</li>
+                  <li class="x-rv" style="--d: 4"><span><svg aria-hidden="true"><use href="#chk" /></svg></span>DNS خصوصی داخل تونل</li>
+                </ul>
+              </div>
+              <div class="x-media x-rv" style="--d: 2"><img class="x-par" data-speed="0.12" src="phone-real.jpg" data-img="images.security" alt="دستی که گوشی روشن را در تاریکی نگه داشته" data-alt="security.imageAlt" width="1800" height="1200" loading="lazy" decoding="async" /></div>
+            </div>
+          </section>
+
+          <div class="x-div" aria-hidden="true"></div>
+
+          <!-- SERVERS -->
+          <section class="x-sec" id="servers">
+            <div class="x-wrap x-center">
+              <span class="x-eyebrow x-rv" data-k="servers.eyebrow">شبکه جهانی</span>
+              <h2 class="x-h2 x-rv" style="--d: 1" data-h="servers.title">سرورهای <span class="x-grad">پرسرعت</span> در سراسر جهان</h2>
+              <div class="x-globe">
+                <div class="x-globe__inner">
+                  <img src="globe.png" data-img="images.globe" alt="کره زمین تیره با خطوط بنفش شبکه سرورها میان قاره‌ها" data-alt="servers.globeAlt" width="1376" height="768" loading="lazy" decoding="async" />
+                  <span class="x-pin" style="top: 26.7%; left: 56.1%"></span>
+                  <span class="x-pin" style="top: 31.3%; left: 20.3%; --dl: 0.6s"></span>
+                  <span class="x-pin" style="top: 38.4%; left: 71.1%; --dl: 1.2s"></span>
+                  <span class="x-pin" style="top: 70.7%; left: 30.7%; --dl: 1.8s"></span>
+                  <span class="x-pin" style="top: 72.3%; left: 68.5%; --dl: 0.9s"></span>
+                </div>
+              </div>
+            </div>
+            <div class="x-marquee" aria-label="مکان‌های سرور">
+              <div class="x-track" data-list="servers.row1">
+                <span class="x-loc-chip"><span>🇩🇪</span>آلمان</span><span class="x-loc-chip"><span>🇳🇱</span>هلند</span><span class="x-loc-chip"><span>🇯🇵</span>ژاپن</span><span class="x-loc-chip"><span>🇨🇦</span>کانادا</span><span class="x-loc-chip"><span>🇺🇸</span>آمریکا</span><span class="x-loc-chip"><span>🇬🇧</span>انگلستان</span>
+              </div>
+              <div class="x-track x-track--rev" data-list="servers.row2">
+                <span class="x-loc-chip"><span>🇨🇭</span>سوئیس</span><span class="x-loc-chip"><span>🇸🇬</span>سنگاپور</span><span class="x-loc-chip"><span>🇹🇷</span>ترکیه</span><span class="x-loc-chip"><span>🇦🇪</span>امارات</span><span class="x-loc-chip"><span>🇫🇷</span>فرانسه</span><span class="x-loc-chip"><span>🇸🇪</span>سوئد</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="x-div" aria-hidden="true"></div>
+
+          <!-- PRICING -->
+          <section class="x-sec" id="pricing">
+            <div class="x-wrap x-center">
+              <span class="x-eyebrow x-rv" data-k="pricing.eyebrow">پلن‌ها</span>
+              <h2 class="x-h2 x-rv" style="--d: 1" data-h="pricing.title">مدت را انتخاب کنید، <span class="x-grad">وصل شوید.</span></h2>
+              <p class="x-lead x-rv" style="--d: 2" data-k="pricing.lead">قیمت روز و خرید، داخل ربات تلگرام.</p>
+              <div class="x-plans" aria-label="پلن‌های اشتراک" data-list="pricing.plans">
+                <article class="x-plan x-rv" style="--d: 0">
+                  <p class="x-plan__kicker">اشتراک</p>
+                  <h3>۱ ماهه</h3>
+                  <ul><li><svg aria-hidden="true"><use href="#chk" /></svg>ترافیک نامحدود</li><li><svg aria-hidden="true"><use href="#chk" /></svg>پروتکل V2Ray</li><li><svg aria-hidden="true"><use href="#chk" /></svg>پشتیبانی تلگرام</li></ul>
+                  <a class="x-btn x-btn--g" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg" /></svg>قیمت و خرید در ربات</a>
+                </article>
+                <article class="x-plan x-rv" style="--d: 1">
+                  <p class="x-plan__kicker">اشتراک</p>
+                  <h3>۳ ماهه</h3>
+                  <ul><li><svg aria-hidden="true"><use href="#chk" /></svg>ترافیک نامحدود</li><li><svg aria-hidden="true"><use href="#chk" /></svg>پروتکل V2Ray</li><li><svg aria-hidden="true"><use href="#chk" /></svg>پشتیبانی تلگرام</li></ul>
+                  <a class="x-btn x-btn--g" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg" /></svg>قیمت و خرید در ربات</a>
+                </article>
+                <article class="x-plan x-plan--pop x-rv" style="--d: 2">
+                  <span class="x-plan__badge">محبوب‌ترین</span>
+                  <p class="x-plan__kicker">اشتراک</p>
+                  <h3>۶ ماهه</h3>
+                  <ul><li><svg aria-hidden="true"><use href="#chk" /></svg>ترافیک نامحدود</li><li><svg aria-hidden="true"><use href="#chk" /></svg>پروتکل V2Ray</li><li><svg aria-hidden="true"><use href="#chk" /></svg>پشتیبانی تلگرام</li></ul>
+                  <a class="x-btn x-btn--p" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg" /></svg>قیمت و خرید در ربات</a>
+                </article>
+                <article class="x-plan x-rv" style="--d: 3">
+                  <p class="x-plan__kicker">اشتراک</p>
+                  <h3>۱۲ ماهه</h3>
+                  <ul><li><svg aria-hidden="true"><use href="#chk" /></svg>ترافیک نامحدود</li><li><svg aria-hidden="true"><use href="#chk" /></svg>پروتکل V2Ray</li><li><svg aria-hidden="true"><use href="#chk" /></svg>پشتیبانی تلگرام</li></ul>
+                  <a class="x-btn x-btn--g" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg" /></svg>قیمت و خرید در ربات</a>
+                </article>
+              </div>
+              <div class="x-dots" role="group" aria-label="پلن‌ها" data-list="pricing.dots">
+                <button type="button" aria-label="۱ ماهه" aria-current="true"></button><button type="button" aria-label="۳ ماهه"></button><button type="button" aria-label="۶ ماهه"></button><button type="button" aria-label="۱۲ ماهه"></button>
+              </div>
+              <div class="x-buy x-rv">
+                <a class="x-btn x-btn--tg x-btn--lg x-mag" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg" /></svg><x-t data-k="buttons.buyTelegram">خرید از ربات تلگرام</x-t></a>
+                <a class="x-handle" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg" /></svg><x-t data-k="links.telegramHandle">@CONNECTIXVPNBOT</x-t></a>
+              </div>
+            </div>
+          </section>
+
+          <!-- FAQ -->
+          <section class="x-sec" id="faq" style="padding-top: 0">
+            <div class="x-wrap">
+              <div class="x-center">
+                <span class="x-eyebrow x-rv" data-k="faq.eyebrow">سوالات</span>
+                <h2 class="x-h2 x-rv" style="--d: 1" data-h="faq.title">سوالات متداول</h2>
+              </div>
+              <div class="x-faq" data-list="faq.items">
+                <div class="x-faq__item x-rv" style="--d: 0">
+                  <button class="x-faq__q" type="button" aria-expanded="false" aria-controls="fa1">آیا راحت‌گذر لاگ نگه می‌دارد؟<i aria-hidden="true"></i></button>
+                  <div class="x-faq__a" id="fa1" role="region"><div><p>خیر؛ هیچ ردی از فعالیت شما ذخیره نمی‌شود.</p></div></div>
+                </div>
+                <div class="x-faq__item x-rv" style="--d: 1">
+                  <button class="x-faq__q" type="button" aria-expanded="false" aria-controls="fa2">روی چه دستگاه‌هایی کار می‌کند؟<i aria-hidden="true"></i></button>
+                  <div class="x-faq__a" id="fa2" role="region"><div><p>iOS، اندروید، ویندوز، مک و لینوکس.</p></div></div>
+                </div>
+                <div class="x-faq__item x-rv" style="--d: 2">
+                  <button class="x-faq__q" type="button" aria-expanded="false" aria-controls="fa3">آیا سرعت اینترنتم کم می‌شود؟<i aria-hidden="true"></i></button>
+                  <div class="x-faq__a" id="fa3" role="region"><div><p>با V2Ray و سرورهای پرسرعت، افت سرعت ناچیز است.</p></div></div>
+                </div>
+                <div class="x-faq__item x-rv" style="--d: 3">
+                  <button class="x-faq__q" type="button" aria-expanded="false" aria-controls="fa4">ضمانت بازگشت وجه دارید؟<i aria-hidden="true"></i></button>
+                  <div class="x-faq__a" id="fa4" role="region"><div><p>برای جزئیات پشتیبانی در ربات تلگرام پیام بدهید.</p></div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- REVIEWS (shown only when content.json has reviews) -->
+          <section class="x-sec" id="reviews" style="padding-top: 0; display: none" data-show="reviews.items">
+            <div class="x-wrap">
+              <div class="x-center">
+                <span class="x-eyebrow x-rv" data-k="reviews.eyebrow">نظرات کاربران</span>
+                <h2 class="x-h2 x-rv" style="--d: 1" data-h="reviews.title">کاربران <span class="x-grad">راحت‌گذر</span> چه می‌گویند</h2>
+              </div>
+              <div class="x-feats x-reviews" data-list="reviews.items"></div>
+            </div>
+          </section>
+
+          <!-- CTA -->
+          <section class="x-sec" id="cta" style="padding-top: 0">
+            <div class="x-wrap">
+              <div class="x-cta x-rv">
+                <img class="x-cta__bg" src="final-earth.jpg" data-img="images.cta" alt="" width="1200" height="700" loading="lazy" decoding="async" />
+                <span class="x-cta__shade" aria-hidden="true"></span>
+                <div class="x-hero__mark"><img class="x-logo-img" src="logo.png" data-img="images.logo" alt="لوگوی راحت‌گذر" /></div>
+                <h2 data-h="cta.title">همین حالا <span class="x-grad">راحت</span> وصل شوید.</h2>
+                <p class="x-lead" data-k="cta.lead">اشتراک را از ربات تلگرام بگیرید.</p>
+                <div class="x-buy">
+                  <a class="x-btn x-btn--glow x-btn--lg x-mag" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg" /></svg><x-t data-k="buttons.buyTelegram">خرید از ربات تلگرام</x-t></a>
+                  <a class="x-handle" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg" /></svg><x-t data-k="links.telegramHandle">@CONNECTIXVPNBOT</x-t></a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FOOTER -->
+          <footer class="x-foot">
+            <div class="x-wrap">
+              <div class="x-foot__row">
+                <div class="x-foot__brand">
+                  <a class="x-brand" href="#top"><img class="x-logo-img" src="logo.png" data-img="images.logo" alt="" width="44" height="44" /><x-t data-k="brand.name">راحت‌گذر</x-t></a>
+                  <p data-k="footer.tagline">دروازه شما به اینترنتی سریع‌تر، امن‌تر و خصوصی‌تر.</p>
+                </div>
+                <nav aria-label="پیوندهای پانویس" data-list="footer.links">
+                  <a href="#how">نحوه کار</a><a href="#app">اپ</a><a href="#features">ویژگی‌ها</a><a href="#servers">سرورها</a><a href="#pricing">پلن‌ها</a><a href="#faq">سوالات</a>
+                </nav>
+              </div>
+              <div class="x-foot__small">
+                <span data-k="footer.copyright">© ۱۴۰۵ راحت‌گذر · عکس‌ها: Unsplash، NASA</span>
+                <a class="x-handle" href="https://t.me/CONNECTIXVPNBOT" data-link="links.telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg" /></svg><x-t data-k="links.telegramHandle">@CONNECTIXVPNBOT</x-t></a>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      window.__xInit = (function () {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        var $ = function (s, r) { return (r || document).querySelector(s); };
+        var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+        var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+        var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
+
+        /* remove intro once it has played */
+        var intro = $(".x-intro");
+        if (intro) setTimeout(function () { intro.remove(); }, reduced ? 0 : 1500);
+
+        /* reveal */
+        var rvs = $$(".x-rv");
+        if (reduced || !("IntersectionObserver" in window)) {
+          rvs.forEach(function (el) { el.classList.add("is-in"); });
+        } else {
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+          }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+          rvs.forEach(function (el) { io.observe(el); });
+        }
+
+        /* menu */
+        var nav = $(".x-nav"), burger = $(".x-burger"), menu = $(".x-menu");
+        function setMenu(open) {
+          nav.classList.toggle("is-open", open);
+          menu.classList.toggle("is-open", open);
+          menu.setAttribute("aria-hidden", open ? "false" : "true");
+          burger.setAttribute("aria-expanded", open ? "true" : "false");
+          burger.setAttribute("aria-label", open ? "بستن منو" : "باز کردن منو");
+          document.body.classList.toggle("x-lock", open);
+          onScroll();
+        }
+        burger.addEventListener("click", function () { setMenu(!menu.classList.contains("is-open")); });
+        $$("a", menu).forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.classList.contains("is-open")) { setMenu(false); burger.focus(); } });
+        window.matchMedia("(min-width: 900px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
+
+        /* scroll-driven */
+        var bar = $(".x-progress"), sticky = $(".x-sticky"), stickyBtn = $(".x-sticky a"), avoid = $$(".x-marquee, .x-buy");
+        var heroBg = $(".x-hero__bg"), heroC = $(".x-hero__copy"), heroM = $(".x-hero__par"), hero = $(".x-hero"), cta = $(".x-cta");
+        var story = $(".x-story"), storyPin = $(".x-story__pin"), storyImg = $(".x-story__img"), route = $("#x-route"), packet = $(".x-packet");
+        var nodes = $$(".x-node"), stages = $$(".x-stage");
+        var L = route.getTotalLength();
+        route.style.strokeDasharray = L;
+        route.style.strokeDashoffset = L;
+        var phone = $(".x-phone"), phoneWrap = $(".x-phone-wrap"), calls = $$(".x-call");
+        var pars = $$(".x-par"), globe = $(".x-globe__inner"), globeBox = $(".x-globe");
+        var curStage = -1, ticking = false;
+
+        function update() {
+          ticking = false;
+          var y = window.scrollY, H = window.innerHeight;
+          var max = document.documentElement.scrollHeight - H;
+          bar.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
+          nav.classList.toggle("is-scrolled", y > 24);
+
+          /* sticky buy button */
+          var cr = cta.getBoundingClientRect();
+          var show = y > hero.offsetHeight * 0.75 && !(cr.top < H && cr.bottom > 0) && !menu.classList.contains("is-open");
+          if (show) {
+            /* never float over the flag marquee or an inline buy button */
+            for (var bi = 0; bi < avoid.length; bi++) {
+              var ar = avoid[bi].getBoundingClientRect();
+              if (ar.height && ar.top < H && ar.bottom > H - 120) { show = false; break; }
+            }
+          }
+          if (show !== sticky.classList.contains("is-show")) {
+            sticky.classList.toggle("is-show", show);
+            stickyBtn.tabIndex = show ? 0 : -1;
+          }
+
+          if (!reduced && y < H * 1.2) {
+            var hp = clamp(y / H, 0, 1);
+            heroBg.style.transform = "translate3d(0," + y * 0.4 + "px,0) scale(" + (1 + hp * 0.15) + ")";
+            heroC.style.transform = "translate3d(0," + y * -0.1 + "px,0)";
+            heroC.style.opacity = 1 - hp * 1.1;
+            heroM.style.transform = "translate3d(0," + y * 0.18 + "px,0) scale(" + (1 - hp * 0.2) + ")";
+          }
+
+          /* story: pinned only while its pin is sticky */
+          var pinned = getComputedStyle(storyPin).position.indexOf("sticky") > -1;
+          var sr = story.getBoundingClientRect();
+          if (!pinned) {
+            if (curStage !== 9) { curStage = 9; stages.forEach(function (s) { s.classList.add("is-on"); }); nodes.forEach(function (n) { n.classList.add("is-on"); }); }
+          } else if (sr.top < H && sr.bottom > 0) {
+            var p = clamp(-sr.top / (sr.height - H), 0, 1);
+            var q = clamp((p - 0.05) / 0.75, 0, 1);
+            route.style.strokeDashoffset = L * (1 - q);
+            var pt = route.getPointAtLength(L * q);
+            packet.setAttribute("cx", pt.x);
+            packet.setAttribute("cy", pt.y);
+            var st = q < 0.45 ? 0 : q < 0.95 ? 1 : 2;
+            if (st !== curStage) {
+              curStage = st;
+              stages.forEach(function (s, i) { s.classList.toggle("is-on", i === st); });
+              nodes.forEach(function (n, i) { n.classList.toggle("is-on", i <= st); });
+            }
+            if (!reduced) storyImg.style.transform = "scale(" + (1.18 - p * 0.18) + ") translate3d(0," + (p - 0.5) * -30 + "px,0)";
+          }
+
+          /* phone rises and settles */
+          var pr = phoneWrap.getBoundingClientRect();
+          if (pr.top < H * 1.3 && pr.bottom > -H * 0.3) {
+            var k = reduced ? 1 : easeOut(clamp((H - pr.top) / (H * 0.85), 0, 1));
+            var r = 1 - k;
+            if (!reduced) phone.style.transform = "perspective(1200px) translate3d(0," + r * 140 + "px,0) rotateX(" + r * 32 + "deg) rotateY(" + r * -18 + "deg) rotateZ(" + r * -5 + "deg) scale(" + (0.86 + k * 0.14) + ")";
+            calls.forEach(function (c, i) { c.classList.toggle("is-on", reduced || k > 0.45 + i * 0.18); });
+          }
+
+          if (!reduced) {
+            pars.forEach(function (img) {
+              var rr = img.parentNode.getBoundingClientRect();
+              if (rr.bottom < 0 || rr.top > H) return;
+              var c = (rr.top + rr.height / 2 - H / 2) / H;
+              img.style.transform = "translate3d(0," + (c * -100 * parseFloat(img.dataset.speed) - 8) + "%,0)";
+            });
+            var gr = globeBox.getBoundingClientRect();
+            if (gr.bottom > 0 && gr.top < H) {
+              var gt = clamp((H - gr.top) / (H + gr.height), 0, 1);
+              globe.style.transform = "rotate(" + (gt - 0.5) * 24 + "deg) scale(" + (0.86 + gt * 0.22) + ")";
+            }
+          }
+        }
+        function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        update();
+
+        /* particles: fewer on phones, paused off-screen */
+        /* hero space scene: stars, sparkles, shooting stars, planet parallax */
+        var cv = $(".x-particles"), ctx = cv.getContext("2d"), stars = [], sparks = [], heroOn = true, pw = 0, ph = 0;
+        var pls = $$(".x-pl").map(function (el) { return { el: el, d: parseFloat(el.getAttribute("data-d")) || 1 }; });
+        var tx = 0, ty = 0, mx = 0, my = 0, shoot = null, nextShoot = 0;
+        var sparkCols = ["255,255,255", "185,166,255", "168,228,240", "217,166,200", "143,168,255"];
+        function sizeCv() {
+          var small = window.innerWidth < 700, dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
+          pw = cv.clientWidth || hero.clientWidth || window.innerWidth || 0; ph = cv.clientHeight || hero.clientHeight || window.innerHeight || 0;
+          if (!(pw > 0) || !(ph > 0)) { pw = 0; ph = 0; return; }
+          cv.width = Math.max(1, Math.round(pw * dpr)); cv.height = Math.max(1, Math.round(ph * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          var i, n = small ? 130 : 260, m = small ? 9 : 16;
+          stars = []; sparks = [];
+          for (i = 0; i < n; i++) stars.push({ x: Math.random() * pw, y: Math.random() * ph, r: Math.random() * 1.4 + 0.6, a: Math.random() * 0.35 + 0.65, sp: 600 + Math.random() * 1600, ph: Math.random() * 6.28, z: Math.random() * 0.8 + 0.2 });
+          for (i = 0; i < m; i++) sparks.push({ x: Math.random() * pw, y: Math.random() * ph, s: Math.random() * 5 + 4, c: sparkCols[i % sparkCols.length], ph: Math.random() * 6.28, sp: 700 + Math.random() * 900, z: Math.random() * 0.6 + 0.6 });
+        }
+        function sparkle(x, y, s) {
+          ctx.beginPath(); ctx.moveTo(x, y - s);
+          ctx.quadraticCurveTo(x, y, x + s, y); ctx.quadraticCurveTo(x, y, x, y + s);
+          ctx.quadraticCurveTo(x, y, x - s, y); ctx.quadraticCurveTo(x, y, x, y - s);
+          ctx.fill();
+        }
+        function draw(t) {
+          t = isFinite(t) ? t : 0;
+          if (!isFinite(tx)) tx = 0; if (!isFinite(ty)) ty = 0;
+          mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+          if (!isFinite(mx)) mx = 0; if (!isFinite(my)) my = 0;
+          if (!pw || !ph) sizeCv();
+          ctx.clearRect(0, 0, pw, ph);
+          var i, o, a, x, y;
+          for (i = 0; i < stars.length; i++) {
+            o = stars[i];
+            a = reduced ? o.a : o.a * (0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t / o.sp + o.ph)));
+            x = o.x + mx * o.z * 10; y = o.y + my * o.z * 10;
+            if (o.r > 1.5) { ctx.fillStyle = "rgba(200,190,255," + (a * 0.22).toFixed(3) + ")"; ctx.beginPath(); ctx.arc(x, y, o.r * 3, 0, 6.283); ctx.fill(); }
+            ctx.fillStyle = "rgba(255,255,255," + a.toFixed(3) + ")";
+            ctx.beginPath(); ctx.arc(x, y, o.r, 0, 6.283); ctx.fill();
+          }
+          for (i = 0; i < sparks.length; i++) {
+            o = sparks[i];
+            var k = reduced ? 1 : 0.65 + 0.35 * Math.sin(t / o.sp + o.ph);
+            x = o.x + mx * o.z * 16; y = o.y + my * o.z * 16;
+            ctx.fillStyle = "rgba(" + o.c + "," + (0.18 * k).toFixed(3) + ")";
+            ctx.beginPath(); ctx.arc(x, y, o.s * 1.6, 0, 6.283); ctx.fill();
+            ctx.fillStyle = "rgba(" + o.c + "," + (0.55 + 0.45 * k).toFixed(3) + ")";
+            sparkle(x, y, o.s * k);
+          }
+          if (!reduced) {
+            if (!nextShoot) nextShoot = t + 1500 + Math.random() * 2000;
+            if (!shoot && t > nextShoot) {
+              var ang = Math.PI * (0.76 + Math.random() * 0.1);
+              shoot = { x: pw * (0.3 + Math.random() * 0.65), y: ph * Math.random() * 0.35, dx: Math.cos(ang), dy: Math.sin(ang), dist: Math.min(pw, ph) * (0.45 + Math.random() * 0.25), t0: t };
+            }
+            if (shoot) {
+              var p = (t - shoot.t0) / 950;
+              if (p >= 1 || p < 0) { shoot = null; nextShoot = t + 4000 + Math.random() * 3000; }
+              else {
+                var e = easeOut(p), hx = shoot.x + shoot.dx * shoot.dist * e, hy = shoot.y + shoot.dy * shoot.dist * e;
+                var len = 90 + 60 * Math.sin(p * Math.PI), fade = p < 0.8 ? 1 : (1 - p) / 0.2;
+                var gr = ctx.createLinearGradient(hx, hy, hx - shoot.dx * len, hy - shoot.dy * len);
+                gr.addColorStop(0, "rgba(255,255,255," + (0.95 * fade).toFixed(3) + ")");
+                gr.addColorStop(0.3, "rgba(185,166,255," + (0.5 * fade).toFixed(3) + ")");
+                gr.addColorStop(1, "rgba(185,166,255,0)");
+                ctx.strokeStyle = gr; ctx.lineWidth = 2; ctx.lineCap = "round";
+                ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx - shoot.dx * len, hy - shoot.dy * len); ctx.stroke();
+                ctx.fillStyle = "rgba(255,255,255," + fade.toFixed(3) + ")";
+                ctx.beginPath(); ctx.arc(hx, hy, 1.8, 0, 6.283); ctx.fill();
+              }
+            }
+            var sy = clamp(window.scrollY || 0, 0, (window.innerHeight || 800) * 1.2);
+            for (i = 0; i < pls.length; i++) {
+              o = pls[i];
+              var px = mx * o.d * 26, py = my * o.d * 26 - sy * o.d * 0.3;
+              if (!isFinite(px)) px = 0; if (!isFinite(py)) py = 0;
+              o.el.style.transform = "translate3d(" + px.toFixed(2) + "px," + py.toFixed(2) + "px,0)";
+            }
+            if (heroOn && !document.hidden) kick();
+          }
+        }
+        var raf = 0;
+        function frame(t) { raf = 0; draw(t); }
+        function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+        if (!reduced) {
+          window.addEventListener("pointermove", function (ev) {
+            if (ev.pointerType && ev.pointerType !== "mouse") return;
+            tx = clamp((ev.clientX / window.innerWidth) * 2 - 1, -1, 1);
+            ty = clamp((ev.clientY / window.innerHeight) * 2 - 1, -1, 1);
+          }, { passive: true });
+          try {
+            window.addEventListener("deviceorientation", function (ev) {
+              if (ev.gamma == null || ev.beta == null) return;
+              tx = clamp(ev.gamma / 30, -1, 1);
+              ty = clamp((ev.beta - 45) / 30, -1, 1);
+            }, { passive: true });
+          } catch (err) {}
+        }
+        sizeCv();
+        kick();
+        window.addEventListener("load", function () { sizeCv(); if (reduced) draw(0); else kick(); });
+        var rz;
+        window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (cv.clientWidth !== pw || Math.abs(cv.clientHeight - ph) > 120) { sizeCv(); if (reduced) draw(0); } }, 200); });
+        if (!reduced && "IntersectionObserver" in window) {
+          new IntersectionObserver(function (es) {
+            var was = heroOn; heroOn = es[0].isIntersecting;
+            hero.classList.toggle("x-paused", !heroOn);
+            if (heroOn && !was) kick();
+          }).observe(hero);
+          document.addEventListener("visibilitychange", function () { if (!document.hidden && heroOn) kick(); });
+        }
+
+        /* marquee: fill each half wider than the viewport */
+        function buildMarquee() {
+          $$(".x-track").forEach(function (tr) {
+            if (!tr._orig) tr._orig = $$(".x-loc-chip", tr).map(function (n) { return n.cloneNode(true); });
+            tr.innerHTML = "";
+            var k = 0;
+            tr.style.animation = "none";
+            do {
+              tr._orig.forEach(function (n) { var c = n.cloneNode(true); if (k > 0) c.setAttribute("aria-hidden", "true"); tr.appendChild(c); });
+              k++;
+            } while (tr.scrollWidth < window.innerWidth + 200 && k < 8);
+            var n = tr.children.length;
+            for (var i = 0; i < n; i++) { var c = tr.children[i].cloneNode(true); c.setAttribute("aria-hidden", "true"); tr.appendChild(c); }
+            tr.style.animation = "";
+          });
+        }
+        buildMarquee();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildMarquee);
+        var mw = window.innerWidth;
+        window.addEventListener("resize", function () { if (window.innerWidth > mw + 100) { mw = window.innerWidth; buildMarquee(); } });
+
+        /* plan carousel dots */
+        var plans = $(".x-plans"), planCards = $$(".x-plan"), dots = $$(".x-dots button");
+        dots.forEach(function (d, i) {
+          d.addEventListener("click", function () {
+            var c = planCards[i];
+            dots.forEach(function (x, j) { x.setAttribute("aria-current", j === i ? "true" : "false"); });
+            c.classList.remove("is-pick"); void c.offsetWidth; c.classList.add("is-pick");
+            setTimeout(function () { c.classList.remove("is-pick"); }, 700);
+            plans.scrollTo({ left: plans.scrollLeft + (c.getBoundingClientRect().left + c.offsetWidth / 2) - (plans.getBoundingClientRect().left + plans.clientWidth / 2), behavior: reduced ? "auto" : "smooth" });
+          });
+        });
+        function syncDots() {
+          var mid = plans.getBoundingClientRect().left + plans.clientWidth / 2, best = 0, bd = Infinity;
+          planCards.forEach(function (c, i) { var r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
+          dots.forEach(function (d, i) { d.setAttribute("aria-current", i === best ? "true" : "false"); });
+        }
+        var ds;
+        plans.addEventListener("scroll", function () { cancelAnimationFrame(ds); ds = requestAnimationFrame(syncDots); }, { passive: true });
+        /* start mobile carousel centered on the first plan */
+        if (window.innerWidth < 900) requestAnimationFrame(function () {
+          var c = planCards[0];
+          plans.scrollLeft += (c.getBoundingClientRect().left + c.offsetWidth / 2) - (plans.getBoundingClientRect().left + plans.clientWidth / 2);
+          syncDots();
+        });
+
+        /* faq */
+        $$(".x-faq__item").forEach(function (it, _, all) {
+          var q = $(".x-faq__q", it);
+          q.addEventListener("click", function () {
+            var open = !it.classList.contains("is-open");
+            all.forEach(function (o) { o.classList.remove("is-open"); $(".x-faq__q", o).setAttribute("aria-expanded", "false"); });
+            if (open) { it.classList.add("is-open"); q.setAttribute("aria-expanded", "true"); }
+          });
+        });
+
+        /* desktop-only pointer effects */
+        if (fine && !reduced) {
+          var cur = $(".x-cursor"), tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+          function loop() {
+            cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+            cur.style.transform = "translate3d(" + cx + "px," + cy + "px,0)";
+            if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5) requestAnimationFrame(loop); else running = false;
+          }
+          window.addEventListener("pointermove", function (e) {
+            tx = e.clientX; ty = e.clientY;
+            if (!cur.classList.contains("is-on")) { cx = tx; cy = ty; cur.classList.add("is-on"); }
+            if (!running) { running = true; requestAnimationFrame(loop); }
+          }, { passive: true });
+          document.addEventListener("pointerleave", function () { cur.classList.remove("is-on"); });
+
+          $$(".x-card").forEach(function (c) {
+            c.addEventListener("pointermove", function (e) {
+              var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, yy = (e.clientY - r.top) / r.height;
+              c.classList.add("is-tilting");
+              c.style.setProperty("--rx", (0.5 - yy) * 10 + "deg");
+              c.style.setProperty("--ry", (x - 0.5) * 12 + "deg");
+              c.style.setProperty("--mx", x * 100 + "%");
+              c.style.setProperty("--my", yy * 100 + "%");
+            });
+            c.addEventListener("pointerleave", function () {
+              c.classList.remove("is-tilting");
+              c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg");
+            });
+          });
+
+          $$(".x-mag").forEach(function (b) {
+            b.addEventListener("pointermove", function (e) {
+              var r = b.getBoundingClientRect();
+              b.style.transform = "translate(" + (e.clientX - r.left - r.width / 2) * 0.2 + "px," + (e.clientY - r.top - r.height / 2) * 0.3 + "px)";
+            });
+            b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+          });
+        }
+      });
+    </script>
+    <script src="content.js"></script>
+  </body>
+</html>

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>پنل مدیریت راحت‌گذر</title>
+<link rel="icon" href="../logo.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" />
+<style>
+  @font-face { font-family: "Peyda"; src: url("../Peyda-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Peyda"; src: url("../Peyda-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Peyda"; src: url("../Peyda-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+  :root { --bg: #0e0b1a; --panel: #17132a; --panel2: #1f1a38; --line: rgba(167,139,250,.18); --txt: #ece9f7; --mute: #a59fc4; --p: #8b5cf6; --v: #a78bfa; --ok: #34d399; --err: #f87171; --r: 16px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: radial-gradient(1200px 600px at 80% -10%, #2a1d5c 0, transparent 60%), var(--bg); color: var(--txt); font-family: "Peyda", "Vazirmatn", system-ui, sans-serif; font-size: 15px; line-height: 1.7; min-height: 100%; }
+  a { color: var(--v); }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  .wrap { max-width: 1500px; margin: 0 auto; padding: 16px; }
+  header.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: rgba(14,11,26,.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  header.top img { width: 36px; height: 36px; border-radius: 10px; }
+  header.top h1 { font-size: 17px; margin: 0; font-weight: 900; flex: 1; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel2); cursor: pointer; font-weight: 700; white-space: nowrap; }
+  .btn:hover { border-color: var(--v); }
+  .btn--p { background: linear-gradient(135deg, var(--v), var(--p) 50%, #6d28d9); border-color: transparent; color: #fff; box-shadow: 0 8px 26px rgba(139,92,246,.35); }
+  .btn--sm { min-height: 32px; padding: 0 12px; font-size: 13px; }
+  .btn--danger { color: var(--err); }
+  .btn[disabled] { opacity: .5; cursor: wait; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
+  .login { max-width: 560px; margin: 6vh auto; }
+  .login h2 { margin: 0 0 6px; font-weight: 900; }
+  label.f { display: block; margin: 12px 0 4px; color: var(--mute); font-size: 13px; font-weight: 700; }
+  input[type=text], input[type=password], input[type=url], input[type=number], textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: #0f0c1f; outline: none; }
+  input:focus, textarea:focus { border-color: var(--v); box-shadow: 0 0 0 3px rgba(139,92,246,.2); }
+  textarea { min-height: 76px; resize: vertical; }
+  .ltr { direction: ltr; text-align: left; }
+  .help { background: var(--panel2); border-radius: 12px; padding: 12px 16px; margin-top: 16px; font-size: 14px; color: var(--mute); }
+  .help ol { margin: 6px 0 0; padding-inline-start: 20px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } .pv { position: static !important; height: 70vh !important; } }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: thin; }
+  .tabs button { flex: none; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 6px 14px; cursor: pointer; color: var(--mute); font-weight: 700; }
+  .tabs button.on { background: var(--p); color: #fff; border-color: var(--p); }
+  .group h3 { margin: 0 0 4px; font-size: 18px; font-weight: 900; }
+  .group .desc { color: var(--mute); font-size: 13px; margin: 0 0 8px; }
+  .item { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 10px 0; background: rgba(255,255,255,.02); }
+  .item__bar { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .item__bar b { flex: 1; color: var(--v); font-size: 13px; }
+  .imgf { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .imgf img { width: 84px; height: 60px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+  .imgf input[type=text] { flex: 1; min-width: 160px; }
+  .chk { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .pv { position: sticky; top: 76px; height: calc(100vh - 96px); display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  .pv__bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--mute); font-size: 13px; }
+  .pv__bar span { flex: 1; }
+  .pv iframe { flex: 1; width: 100%; border: 0; background: #131417; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; transition: .3s; z-index: 50; padding: 12px 20px; border-radius: 14px; background: var(--panel2); border: 1px solid var(--line); max-width: 92vw; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .toast.show { opacity: 1; transform: translateX(-50%); }
+  .toast.ok { border-color: var(--ok); color: var(--ok); } .toast.err { border-color: var(--err); color: var(--err); }
+  .hidden { display: none !important; }
+  .muted { color: var(--mute); font-size: 13px; }
+  .savebar { position: sticky; bottom: 0; padding: 12px 0; background: linear-gradient(transparent, var(--bg) 40%); display: flex; gap: 8px; align-items: center; }
+  .dirty { color: #fbbf24; font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="../logo.png" alt="" />
+  <h1>پنل مدیریت راحت‌گذر</h1>
+  <a class="btn btn--sm" href="../" target="_blank" rel="noopener">مشاهده سایت</a>
+  <button class="btn btn--sm hidden" id="logout" type="button">خروج</button>
+</header>
+
+<div class="wrap">
+  <!-- LOGIN -->
+  <section id="loginView" class="card login">
+    <h2>ورود به پنل</h2>
+    <p class="muted">برای ویرایش سایت، توکن دسترسی گیت‌هاب خود را وارد کنید. توکن فقط در همین تب مرورگر (sessionStorage) نگه داشته می‌شود و با بستن تب پاک می‌شود.</p>
+    <label class="f" for="repoIn">مخزن (owner/repo)</label>
+    <input id="repoIn" type="text" class="ltr" placeholder="Fredrickadler/rahatgozar-site" />
+    <label class="f" for="tokenIn">توکن دسترسی (Fine-grained Personal Access Token)</label>
+    <input id="tokenIn" type="password" class="ltr" placeholder="github_pat_..." autocomplete="off" />
+    <div style="margin-top:14px"><button class="btn btn--p" id="loginBtn" type="button">ورود</button></div>
+    <div class="help">
+      <b>ساخت توکن (فقط یک‌بار):</b>
+      <ol>
+        <li>به <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">این صفحه گیت‌هاب</a> بروید.</li>
+        <li>یک نام بگذارید و مدت اعتبار (Expiration) را انتخاب کنید.</li>
+        <li>در بخش <b>Repository access</b> گزینه <b>Only select repositories</b> را بزنید و مخزن <b class="ltr">rahatgozar-site</b> را انتخاب کنید.</li>
+        <li>در <b>Permissions → Repository permissions</b> مقدار <b>Contents</b> را روی <b>Read and write</b> بگذارید.</li>
+        <li><b>Generate token</b> را بزنید، توکن را کپی کنید و اینجا وارد کنید.</li>
+      </ol>
+      توکن را با کسی به اشتراک نگذارید.
+    </div>
+  </section>
+
+  <!-- EDITOR -->
+  <section id="editView" class="hidden">
+    <div class="layout">
+      <div>
+        <div class="tabs" id="tabs"></div>
+        <div class="card group" id="form"></div>
+        <div class="savebar">
+          <button class="btn btn--p" id="saveBtn" type="button">ذخیره و انتشار</button>
+          <button class="btn btn--sm" id="reloadBtn" type="button">بارگذاری دوباره</button>
+          <span class="dirty hidden" id="dirty">تغییرات ذخیره‌نشده دارید</span>
+        </div>
+      </div>
+      <div class="card pv">
+        <div class="pv__bar"><span>پیش‌نمایش زنده</span><button class="btn btn--sm" id="pvRefresh" type="button">نوسازی</button></div>
+        <iframe id="pv" title="پیش‌نمایش سایت"></iframe>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://api.github.com";
+  var BRANCH = "main";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+
+  // ---------- schema of editable groups ----------
+  var HL = "برای رنگی کردن بخشی از متن، آن را بین دو ستاره بگذارید: *متن رنگی*";
+  var LINK = [{ k: "label", l: "عنوان" }, { k: "href", l: "پیوند (مثل ‎#faq‎)", ltr: true }];
+  var SCHEMA = [
+    { id: "general", t: "عمومی و لینک‌ها", f: [
+      { k: "meta.title", l: "عنوان تب مرورگر" },
+      { k: "brand.name", l: "نام برند" },
+      { k: "links.telegram", l: "لینک ربات تلگرام (همه دکمه‌های خرید)", ltr: true },
+      { k: "links.telegramHandle", l: "آیدی تلگرام نمایش‌داده‌شده", ltr: true },
+      { k: "buttons.buyShort", l: "متن دکمه کوتاه خرید" },
+      { k: "buttons.buyTelegram", l: "متن دکمه خرید از ربات" },
+      { k: "images.logo", l: "لوگو", type: "image" }
+    ]},
+    { id: "nav", t: "منو", f: [
+      { k: "nav", l: "منوی بالای سایت (دسکتاپ)", type: "list", item: LINK, blank: { label: "", href: "#" } },
+      { k: "menu", l: "منوی موبایل", type: "list", item: LINK, blank: { label: "", href: "#" } }
+    ]},
+    { id: "hero", t: "بخش اول (هیرو)", f: [
+      { k: "hero.eyebrow", l: "متن کوچک بالای تیتر" },
+      { k: "hero.title", l: "تیتر اصلی", type: "textarea", help: HL },
+      { k: "hero.subtitle", l: "زیرتیتر", type: "textarea" },
+      { k: "stats", l: "آمار زیر هیرو", type: "list", fixed: true, item: [{ k: "fig", l: "عدد/عنوان" }, { k: "label", l: "توضیح" }] }
+    ]},
+    { id: "how", t: "نحوه کار", f: [
+      { k: "how.eyebrow", l: "متن کوچک" }, { k: "how.title", l: "تیتر", help: HL },
+      { k: "how.steps", l: "مراحل (۳ مرحله)", type: "list", fixed: true, item: [{ k: "n", l: "شماره" }, { k: "title", l: "عنوان" }, { k: "text", l: "توضیح", type: "textarea" }] }
+    ]},
+    { id: "app", t: "اپ", f: [
+      { k: "app.eyebrow", l: "متن کوچک" }, { k: "app.title", l: "تیتر", help: HL },
+      { k: "app.callouts", l: "ویژگی‌های کنار گوشی (۳ مورد)", type: "strings", fixed: true },
+      { k: "images.appScreen", l: "تصویر صفحه اپ", type: "image" },
+      { k: "app.screenAlt", l: "توضیح تصویر (alt)" }
+    ]},
+    { id: "features", t: "ویژگی‌ها", f: [
+      { k: "features.eyebrow", l: "متن کوچک" }, { k: "features.title", l: "تیتر", help: HL },
+      { k: "features.items", l: "کارت‌های ویژگی", type: "list", item: [{ k: "title", l: "عنوان" }, { k: "text", l: "توضیح", type: "textarea" }], blank: { title: "", text: "" } }
+    ]},
+    { id: "security", t: "امنیت", f: [
+      { k: "security.eyebrow", l: "متن کوچک" }, { k: "security.title", l: "تیتر", help: HL },
+      { k: "security.bullets", l: "موارد", type: "strings" },
+      { k: "images.security", l: "تصویر", type: "image" }, { k: "security.imageAlt", l: "توضیح تصویر (alt)" }
+    ]},
+    { id: "servers", t: "سرورها", f: [
+      { k: "servers.eyebrow", l: "متن کوچک" }, { k: "servers.title", l: "تیتر", help: HL },
+      { k: "images.globe", l: "تصویر کره زمین", type: "image" },
+      { k: "servers.row1", l: "کشورها – ردیف اول", type: "list", item: [{ k: "flag", l: "پرچم (ایموجی)" }, { k: "name", l: "نام کشور" }], blank: { flag: "🏳️", name: "" } },
+      { k: "servers.row2", l: "کشورها – ردیف دوم", type: "list", item: [{ k: "flag", l: "پرچم (ایموجی)" }, { k: "name", l: "نام کشور" }], blank: { flag: "🏳️", name: "" } }
+    ]},
+    { id: "pricing", t: "پلن‌ها", f: [
+      { k: "pricing.eyebrow", l: "متن کوچک" }, { k: "pricing.title", l: "تیتر", help: HL }, { k: "pricing.lead", l: "توضیح زیر تیتر" },
+      { k: "pricing.plans", l: "پلن‌ها", type: "list", item: [
+        { k: "kicker", l: "برچسب بالا" }, { k: "name", l: "نام پلن" },
+        { k: "features", l: "ویژگی‌ها (هر خط یک مورد)", type: "lines" },
+        { k: "button", l: "متن دکمه" },
+        { k: "popular", l: "پلن ویژه (برجسته)", type: "check" }, { k: "badge", l: "متن نشان پلن ویژه" }
+      ], blank: { kicker: "اشتراک", name: "", features: ["ترافیک نامحدود"], button: "قیمت و خرید در ربات", popular: false, badge: "" } }
+    ]},
+    { id: "faq", t: "سوالات متداول", f: [
+      { k: "faq.eyebrow", l: "متن کوچک" }, { k: "faq.title", l: "تیتر", help: HL },
+      { k: "faq.items", l: "سوال‌ها", type: "list", item: [{ k: "q", l: "سوال" }, { k: "a", l: "پاسخ", type: "textarea" }], blank: { q: "", a: "" } }
+    ]},
+    { id: "reviews", t: "نظرات مشتریان", f: [
+      { k: "reviews.eyebrow", l: "متن کوچک" }, { k: "reviews.title", l: "تیتر", help: HL },
+      { k: "reviews.items", l: "نظرات (تا وقتی خالی باشد، این بخش در سایت نمایش داده نمی‌شود)", type: "list",
+        item: [{ k: "name", l: "نام" }, { k: "text", l: "متن نظر", type: "textarea" }, { k: "rating", l: "امتیاز (۱ تا ۵)", type: "number" }],
+        blank: { name: "", text: "", rating: 5 } }
+    ]},
+    { id: "cta", t: "دعوت پایانی", f: [
+      { k: "cta.title", l: "تیتر", help: HL }, { k: "cta.lead", l: "توضیح" },
+      { k: "images.cta", l: "تصویر پس‌زمینه", type: "image" }
+    ]},
+    { id: "footer", t: "پانویس", f: [
+      { k: "footer.tagline", l: "شعار" },
+      { k: "footer.links", l: "پیوندها", type: "list", item: LINK, blank: { label: "", href: "#" } },
+      { k: "footer.copyright", l: "متن کپی‌رایت" }
+    ]}
+  ];
+
+  // ---------- state ----------
+  var S = { token: "", owner: "", repo: "", content: null, sha: null, tab: "general", dirty: false, previews: {} };
+
+  function guessRepo() {
+    var m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    var seg = location.pathname.split("/").filter(Boolean)[0];
+    if (m && seg && seg !== "admin") return m[1] + "/" + seg;
+    return "Fredrickadler/rahatgozar-site";
+  }
+  function toast(msg, kind) {
+    var t = $("#toast"); t.textContent = msg; t.className = "toast show " + (kind || "");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.className = "toast"; }, kind === "err" ? 7000 : 4000);
+  }
+  function get(o, p) { return p.split(".").reduce(function (a, k) { return a == null ? a : a[k]; }, o); }
+  function set(o, p, v) { var ks = p.split("."), last = ks.pop(); ks.forEach(function (k) { if (o[k] == null) o[k] = {}; o = o[k]; }); o[last] = v; }
+  function b64enc(str) { var bytes = new TextEncoder().encode(str), bin = ""; for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); }
+  function b64dec(b64) { var bin = atob(b64.replace(/\s/g, "")), bytes = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new TextDecoder().decode(bytes); }
+
+  function errText(status, body) {
+    if (status === 401) return "توکن نامعتبر یا منقضی است. یک توکن جدید بسازید.";
+    if (status === 403) return "این توکن اجازه نوشتن ندارد. دسترسی Contents را روی Read and write بگذارید.";
+    if (status === 404) return "مخزن یا فایل پیدا نشد. نام مخزن و دسترسی توکن به این مخزن را بررسی کنید.";
+    if (status === 409) return "فایل هم‌زمان جای دیگری تغییر کرده. «بارگذاری دوباره» را بزنید و دوباره ذخیره کنید.";
+    if (status === 422) return "گیت‌هاب درخواست را نپذیرفت" + (body && body.message ? " (" + body.message + ")" : "") + ".";
+    return "خطا در ارتباط با گیت‌هاب (" + (status || "شبکه") + ").";
+  }
+  function gh(path, opt) {
+    opt = opt || {};
+    return fetch(API + path, {
+      method: opt.method || "GET",
+      headers: { "Authorization": "Bearer " + S.token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
+      body: opt.body ? JSON.stringify(opt.body) : undefined,
+      cache: "no-store"
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+        if (!r.ok) { var e = new Error(errText(r.status, j)); e.status = r.status; throw e; }
+        return j;
+      });
+    }, function () { throw new Error("اتصال به گیت‌هاب برقرار نشد. اینترنت را بررسی کنید."); });
+  }
+  function cpath(p) { return "/repos/" + S.owner + "/" + S.repo + "/contents/" + p.split("/").map(encodeURIComponent).join("/"); }
+
+  // ---------- login ----------
+  function showEditor(on) {
+    $("#loginView").classList.toggle("hidden", on);
+    $("#editView").classList.toggle("hidden", !on);
+    $("#logout").classList.toggle("hidden", !on);
+  }
+  function login(token, repoFull) {
+    var parts = (repoFull || "").trim().split("/");
+    if (!token || parts.length !== 2) { toast("توکن و نام مخزن را درست وارد کنید.", "err"); return; }
+    S.token = token.trim(); S.owner = parts[0]; S.repo = parts[1];
+    $("#loginBtn").disabled = true;
+    gh("/repos/" + S.owner + "/" + S.repo).then(function (r) {
+      if (r && r.permissions && !r.permissions.push) throw new Error("این توکن فقط اجازه خواندن دارد. Contents را روی Read and write بگذارید.");
+      sessionStorage.setItem("rg_token", S.token);
+      sessionStorage.setItem("rg_repo", S.owner + "/" + S.repo);
+      return load();
+    }).then(function () { showEditor(true); toast("وارد شدید.", "ok"); })
+      .catch(function (e) { S.token = ""; toast(e.message, "err"); })
+      .then(function () { $("#loginBtn").disabled = false; });
+  }
+  function load() {
+    return gh(cpath("content.json") + "?ref=" + BRANCH).then(function (f) {
+      S.sha = f.sha;
+      try { S.content = JSON.parse(b64dec(f.content)); } catch (e) { throw new Error("فایل content.json خراب است و قابل خواندن نیست."); }
+      S.dirty = false; S.previews = {}; markDirty(false);
+      renderTabs(); renderForm(); refreshPreview();
+    });
+  }
+
+  // ---------- form rendering ----------
+  function renderTabs() {
+    var box = $("#tabs"); box.innerHTML = "";
+    SCHEMA.forEach(function (g) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = g.t;
+      if (g.id === S.tab) b.className = "on";
+      b.onclick = function () { S.tab = g.id; renderTabs(); renderForm(); };
+      box.appendChild(b);
+    });
+  }
+  function markDirty(on) { S.dirty = on; $("#dirty").classList.toggle("hidden", !on); }
+  var pvTimer;
+  function changed() { markDirty(true); clearTimeout(pvTimer); pvTimer = setTimeout(refreshPreview, 600); }
+
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e[k] = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
+    return e;
+  }
+  function field(def, getV, setV) {
+    var wrap = el("div");
+    var id = "f" + Math.random().toString(36).slice(2);
+    if (def.type !== "check") wrap.appendChild(el("label", { "class": "f", "for": id, text: def.l }));
+    var v = getV(), input;
+    if (def.type === "textarea") {
+      input = el("textarea", { id: id }); input.value = v == null ? "" : v;
+      input.oninput = function () { setV(input.value); changed(); };
+    } else if (def.type === "lines") {
+      input = el("textarea", { id: id }); input.value = (v || []).join("\n");
+      input.oninput = function () { setV(input.value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean)); changed(); };
+    } else if (def.type === "number") {
+      input = el("input", { id: id, type: "number", min: "1", max: "5", step: "1" }); input.value = v == null ? 5 : v;
+      input.oninput = function () { var n = Math.max(1, Math.min(5, parseInt(input.value, 10) || 5)); setV(n); changed(); };
+    } else if (def.type === "check") {
+      input = el("input", { id: id, type: "checkbox" }); input.checked = !!v;
+      input.onchange = function () { setV(input.checked); changed(); };
+      return el("label", { "class": "chk", "for": id }, [input, el("span", { text: def.l })]);
+    } else if (def.type === "image") {
+      return imageField(def, getV, setV, wrap, id);
+    } else {
+      input = el("input", { id: id, type: "text" }); input.value = v == null ? "" : v;
+      input.oninput = function () { setV(input.value); changed(); };
+    }
+    if (def.ltr) input.classList.add("ltr");
+    wrap.appendChild(input);
+    if (def.help) wrap.appendChild(el("div", { "class": "muted", text: def.help }));
+    return wrap;
+  }
+  function imgSrc(p) { return S.previews[p] || ("../" + p + "?v=" + Date.now()); }
+  function imageField(def, getV, setV, wrap, id) {
+    var row = el("div", { "class": "imgf" });
+    var img = el("img", { alt: "" }); img.src = imgSrc(getV() || "");
+    var path = el("input", { id: id, type: "text", "class": "ltr" }); path.value = getV() || "";
+    path.oninput = function () { setV(path.value.trim()); img.src = imgSrc(path.value.trim()); changed(); };
+    var file = el("input", { type: "file", accept: "image/*", "class": "hidden" });
+    var up = el("button", { type: "button", "class": "btn btn--sm", text: "آپلود تصویر جدید" });
+    up.onclick = function () { file.click(); };
+    file.onchange = function () {
+      var f = file.files[0]; if (!f) return;
+      if (f.size > 20 * 1024 * 1024) { toast("حجم تصویر باید کمتر از ۲۰ مگابایت باشد.", "err"); return; }
+      var name = "assets/" + Date.now() + "-" + f.name.toLowerCase().replace(/[^a-z0-9.\-_]+/g, "-").replace(/^-+/, "");
+      up.disabled = true; up.textContent = "در حال آپلود…";
+      var rd = new FileReader();
+      rd.onload = function () {
+        var dataUrl = rd.result, b64 = String(dataUrl).split(",")[1];
+        gh(cpath(name), { method: "PUT", body: { message: "آپلود تصویر از پنل مدیریت: " + name, content: b64, branch: BRANCH } })
+          .then(function () {
+            S.previews[name] = dataUrl; setV(name); path.value = name; img.src = dataUrl; changed();
+            toast("تصویر آپلود شد. برای نمایش در سایت «ذخیره و انتشار» را بزنید.", "ok");
+          })
+          .catch(function (e) { toast(e.message, "err"); })
+          .then(function () { up.disabled = false; up.textContent = "آپلود تصویر جدید"; file.value = ""; });
+      };
+      rd.readAsDataURL(f);
+    };
+    row.appendChild(img); row.appendChild(path); row.appendChild(up); row.appendChild(file);
+    wrap.appendChild(row);
+    wrap.appendChild(el("div", { "class": "muted", text: "تصویر در پوشه assets مخزن ذخیره می‌شود." }));
+    return wrap;
+  }
+  function listField(def) {
+    var box = el("div", { "class": "item", style: "background:transparent" });
+    box.appendChild(el("h4", { style: "margin:0 0 4px", text: def.l }));
+    var arr = get(S.content, def.k);
+    if (!Array.isArray(arr)) { arr = []; set(S.content, def.k, arr); }
+    function rerender() { var n = listField(def); box.replaceWith(n); }
+    arr.forEach(function (it, i) {
+      var card = el("div", { "class": "item" });
+      var bar = el("div", { "class": "item__bar" }, [el("b", { text: "مورد " + (i + 1) })]);
+      if (!def.fixed) {
+        bar.appendChild(el("button", { type: "button", "class": "btn btn--sm", title: "بالا", text: "▲", onclick: function () { if (i > 0) { arr.splice(i - 1, 0, arr.splice(i, 1)[0]); changed(); rerender(); } } }));
+        bar.appendChild(el("button", { type: "button", "class": "btn btn--sm", title: "پایین", text: "▼", onclick: function () { if (i < arr.length - 1) { arr.splice(i + 1, 0, arr.splice(i, 1)[0]); changed(); rerender(); } } }));
+        bar.appendChild(el("button", { type: "button", "class": "btn btn--sm btn--danger", text: "حذف", onclick: function () { if (confirm("این مورد حذف شود؟")) { arr.splice(i, 1); changed(); rerender(); } } }));
+      }
+      card.appendChild(bar);
+      if (def.type === "strings") {
+        card.appendChild(field({ l: "متن" }, function () { return arr[i]; }, function (v) { arr[i] = v; }));
+      } else {
+        def.item.forEach(function (sub) {
+          card.appendChild(field(sub, function () { return arr[i][sub.k]; }, function (v) { arr[i][sub.k] = v; }));
+        });
+      }
+      box.appendChild(card);
+    });
+    if (!def.fixed) {
+      box.appendChild(el("button", { type: "button", "class": "btn btn--sm", text: "+ افزودن مورد", onclick: function () {
+        arr.push(def.type === "strings" ? "" : JSON.parse(JSON.stringify(def.blank || {}))); changed(); rerender();
+      } }));
+    }
+    return box;
+  }
+  function renderForm() {
+    var g = SCHEMA.filter(function (x) { return x.id === S.tab; })[0];
+    var box = $("#form"); box.innerHTML = "";
+    box.appendChild(el("h3", { text: g.t }));
+    g.f.forEach(function (def) {
+      if (def.type === "list" || def.type === "strings") box.appendChild(listField(def));
+      else box.appendChild(field(def, function () { return get(S.content, def.k); }, function (v) { set(S.content, def.k, v); }));
+    });
+  }
+
+  // ---------- preview ----------
+  var pv = $("#pv");
+  function refreshPreview() { pv.src = "../?preview=1&t=" + Date.now(); }
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || e.data.type !== "rg-ready" || !S.content) return;
+    pv.contentWindow.postMessage({ type: "rg-content", content: S.content, images: S.previews }, location.origin);
+  });
+  $("#pvRefresh").onclick = refreshPreview;
+
+  // ---------- save ----------
+  $("#saveBtn").onclick = function () {
+    var btn = this; btn.disabled = true; btn.textContent = "در حال انتشار…";
+    var body = JSON.stringify(S.content, null, 2) + "\n";
+    gh(cpath("content.json"), { method: "PUT", body: { message: "به‌روزرسانی محتوا از پنل مدیریت", content: b64enc(body), sha: S.sha, branch: BRANCH } })
+      .then(function (r) { S.sha = r.content.sha; markDirty(false); toast("ذخیره شد ✓ تغییرات تا یکی دو دقیقه دیگر روی سایت دیده می‌شود.", "ok"); })
+      .catch(function (e) { toast(e.message, "err"); })
+      .then(function () { btn.disabled = false; btn.textContent = "ذخیره و انتشار"; });
+  };
+  $("#reloadBtn").onclick = function () {
+    if (S.dirty && !confirm("تغییرات ذخیره‌نشده از بین می‌رود. ادامه می‌دهید؟")) return;
+    load().then(function () { toast("آخرین نسخه بارگذاری شد.", "ok"); }).catch(function (e) { toast(e.message, "err"); });
+  };
+  $("#logout").onclick = function () {
+    if (S.dirty && !confirm("تغییرات ذخیره‌نشده دارید. خارج می‌شوید؟")) return;
+    sessionStorage.removeItem("rg_token"); S.token = ""; S.content = null; showEditor(false); $("#tokenIn").value = "";
+  };
+  window.addEventListener("beforeunload", function (e) { if (S.dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  $("#repoIn").value = sessionStorage.getItem("rg_repo") || guessRepo();
+  $("#loginBtn").onclick = function () { login($("#tokenIn").value, $("#repoIn").value); };
+  $("#tokenIn").addEventListener("keydown", function (e) { if (e.key === "Enter") $("#loginBtn").click(); });
+  var saved = sessionStorage.getItem("rg_token");
+  if (saved) login(saved, $("#repoIn").value);
+})();
+</script>
+</body>
+</html>
